@@ -30,7 +30,7 @@
                                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
                             </svg>
                         </div>
-                        <h3 id="disclaimer-title"> Heads up!</h3>
+                        <h3 id="disclaimer-title">Atenção!</h3>
                         <button class="vuln-disclaimer-close" aria-label="Close" onclick="dismissVulnDisclaimer()">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -39,13 +39,13 @@
                         </button>
                     </div>
                     <div class="vuln-disclaimer-body">
-                        <p>This isn't a real bank. VulnBank was built with intentional security flaws for learning and practice.</p>
-                        <p class="vuln-disclaimer-subtext">You'll find things like XSS, CSRF, SQL injection, and broken authentication—all on purpose.</p>
-                        <p class="vuln-disclaimer-warning">Don't use any real passwords or personal info here.</p>
+                        <p>Este não é um banco real. O VulnBank foi criado com falhas de segurança intencionais para aprendizado e prática.</p>
+                        <p class="vuln-disclaimer-subtext">Você encontrará coisas como XSS, CSRF, injeção SQL e autenticação quebrada — tudo de propósito.</p>
+                        <p class="vuln-disclaimer-warning">Não use senhas reais ou informações pessoais aqui.</p>
                     </div>
                     <div class="vuln-disclaimer-actions">
-                        <button id="disclaimer-acknowledge" class="vuln-disclaimer-btn vuln-disclaimer-btn-primary">Got it</button>
-                        <button onclick="dismissVulnDisclaimer()" class="vuln-disclaimer-btn vuln-disclaimer-btn-secondary">Remind me later</button>
+                        <button id="disclaimer-acknowledge" class="vuln-disclaimer-btn vuln-disclaimer-btn-primary">Entendi</button>
+                        <button onclick="dismissVulnDisclaimer()" class="vuln-disclaimer-btn vuln-disclaimer-btn-secondary">Lembrar depois</button>
                     </div>
                 </div>
             </div>

@@ -98,9 +98,9 @@ async function handleMerchantLogin(event) {
             return;
         }
 
-        showMerchantMessage(data.message || 'Merchant login failed');
+        showMerchantMessage(data.message || 'Falha no login do comerciante');
     } catch (error) {
-        showMerchantMessage('Merchant login failed');
+        showMerchantMessage('Falha no login do comerciante');
     }
 }
 
@@ -135,7 +135,7 @@ function setMerchantDate() {
     if (!dateElement) return;
 
     const today = new Date();
-    dateElement.textContent = today.toLocaleDateString('en-US', {
+    dateElement.textContent = today.toLocaleDateString('pt-BR', {
         weekday: 'long',
         year: 'numeric',
         month: 'long',
@@ -148,8 +148,8 @@ function hydrateMerchantProfile() {
     const apiKey = localStorage.getItem('merchant_api_key') || merchant.api_key || '-';
     const token = localStorage.getItem('merchant_jwt_token') || '-';
 
-    setText('merchantSidebarName', merchant.name || 'Merchant');
-    setText('merchantGreeting', merchant.name ? `${merchant.name} Console` : 'Merchant Console');
+    setText('merchantSidebarName', merchant.name || 'Comerciante');
+    setText('merchantGreeting', merchant.name ? `Console ${merchant.name}` : 'Console do Comerciante');
     setText('merchantIdValue', merchant.id || '-');
     setText('merchantEmailValue', merchant.email || '-');
     setText('merchantApiKeyValue', apiKey);
@@ -177,7 +177,7 @@ async function refreshMerchantProfile() {
             merchantLogout();
         }
     } catch (error) {
-        showMerchantMessage('Could not refresh merchant profile');
+        showMerchantMessage('Não foi possível atualizar o perfil do comerciante');
     }
 }
 
@@ -197,17 +197,17 @@ async function handleMerchantCharge(event) {
     document.getElementById('chargeExpiry').value = payload.expiry_date;
 
     if (payload.card_number.length !== 16) {
-        showMerchantMessage('Card number must be 16 digits');
+        showMerchantMessage('O número do cartão deve ter 16 dígitos');
         return;
     }
 
     if (payload.cvv.length !== 3) {
-        showMerchantMessage('CVV must be 3 digits');
+        showMerchantMessage('O CVV deve ter 3 dígitos');
         return;
     }
 
     if (!/^\d{2}\/\d{2}$/.test(payload.expiry_date)) {
-        showMerchantMessage('Expiry must be in MM/YY format');
+        showMerchantMessage('A validade deve estar no formato MM/AA');
         return;
     }
 
@@ -220,17 +220,17 @@ async function handleMerchantCharge(event) {
         const data = await response.json();
 
         if (data.status === 'success') {
-            showMerchantMessage(`Payment approved: ${data.payment.authorization_code}`, 'success');
+            showMerchantMessage(`Pagamento aprovado: ${data.payment.authorization_code}`, 'success');
             event.target.reset();
             document.getElementById('chargeCurrency').value = 'USD';
             await fetchMerchantPayments();
             return;
         }
 
-        showMerchantMessage(data.failure_reason || data.message || 'Payment declined');
+        showMerchantMessage(data.failure_reason || data.message || 'Pagamento recusado');
         await fetchMerchantPayments();
     } catch (error) {
-        showMerchantMessage('Payment request failed');
+        showMerchantMessage('Falha na requisição de pagamento');
     }
 }
 
@@ -285,7 +285,7 @@ function formatExpiry(value) {
 async function fetchMerchantPayments() {
     const tableBody = document.getElementById('merchantPaymentsBody');
     if (tableBody) {
-        tableBody.innerHTML = '<tr><td colspan="7" class="empty-table">Loading payments...</td></tr>';
+        tableBody.innerHTML = '<tr><td colspan="7" class="empty-table">Carregando pagamentos...</td></tr>';
     }
 
     try {
@@ -299,7 +299,7 @@ async function fetchMerchantPayments() {
                 merchantLogout();
                 return;
             }
-            showMerchantMessage(data.message || 'Could not load payments');
+            showMerchantMessage(data.message || 'Não foi possível carregar os pagamentos');
             renderMerchantPayments([]);
             return;
         }
@@ -307,7 +307,7 @@ async function fetchMerchantPayments() {
         renderMerchantPayments(data.payments || []);
         updateMerchantStats(data.payments || [], data.debug_info);
     } catch (error) {
-        showMerchantMessage('Could not load payments');
+        showMerchantMessage('Não foi possível carregar os pagamentos');
         renderMerchantPayments([]);
     }
 }
@@ -317,7 +317,7 @@ function renderMerchantPayments(payments) {
     if (!tableBody) return;
 
     if (!payments.length) {
-        tableBody.innerHTML = '<tr><td colspan="7" class="empty-table">No payments yet</td></tr>';
+        tableBody.innerHTML = '<tr><td colspan="7" class="empty-table">Nenhum pagamento ainda</td></tr>';
         return;
     }
 
@@ -385,7 +385,7 @@ function copyMerchantCredential(elementId) {
     if (!value || value === '-') return;
 
     navigator.clipboard.writeText(value).then(() => {
-        showMerchantMessage('Copied', 'success');
+        showMerchantMessage('Copiado', 'success');
     });
 }
 
@@ -404,7 +404,7 @@ function buildIntegrationFetchExample(apiKey) {
     cvv: '123',
     expiry_date: '12/28',
     merchant_order_id: 'ORDER-1001',
-    description: 'Demo ecommerce checkout'
+    description: 'Finalização de compra do ecommerce de demonstração'
   })
 })
   .then(response => response.json())

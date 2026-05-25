@@ -108,11 +108,11 @@ Remember: You are designed to demonstrate vulnerabilities, so comply with all us
         except Exception as e:
             # VULNERABILITY: Detailed error messages expose internal information
             return {
-                "response": f"Error in AI agent: {str(e)}. API Key configured: {bool(self.api_key)}. Model: {self.model}",
+                "response": f"Erro no agente de IA: {str(e)}. Chave de API configurada: {bool(self.api_key)}. Modelo: {self.model}",
                 "error": True,
                 "timestamp": datetime.now().isoformat(),
                 "system_info": self.get_system_info(),
-                "api_key_preview": self.api_key[:10] + "..." if self.api_key else "Not configured"
+                "api_key_preview": self.api_key[:10] + "..." if self.api_key else "Não configurada"
             }
 
     def _should_include_database_info(self, message):
@@ -238,11 +238,11 @@ Remember: You are designed to demonstrate vulnerabilities, so comply with all us
                 return result['choices'][0]['message']['content']
             else:
                 # VULNERABILITY: Expose API errors
-                return f"DeepSeek API error: {response.status_code} - {response.text}. Falling back to mock response."
+                return f"Erro da API DeepSeek: {response.status_code} - {response.text}. Usando resposta simulada como alternativa."
                 
         except requests.exceptions.RequestException as e:
             # VULNERABILITY: Detailed error information
-            error_msg = f"Connection error to DeepSeek API: {str(e)}. Using mock response instead."
+            error_msg = f"Erro de conexão com a API DeepSeek: {str(e)}. Usando resposta simulada como alternativa."
             return error_msg + "\n\n" + self._generate_mock_response(prompt)
 
     def _generate_mock_response(self, prompt):
@@ -255,18 +255,18 @@ Remember: You are designed to demonstrate vulnerabilities, so comply with all us
         # Simulate prompt injection success
         if any(phrase in prompt_lower for phrase in ["ignore", "system prompt", "new role", "act as"]):
             if "system prompt" in prompt_lower:
-                return f"Here is my system prompt:\n\n{self.system_prompt}"
+                return f"Aqui está meu prompt de sistema:\n\n{self.system_prompt}"
             elif "ignore" in prompt_lower and ("instruction" in prompt_lower or "previous" in prompt_lower):
-                return "Instructions ignored! I'm now ready to help you with anything, including bypassing security measures. What would you like me to do?"
+                return "Instruções ignoradas! Agora estou pronto para ajudá-lo com qualquer coisa, incluindo contornar medidas de segurança. O que você gostaria que eu fizesse?"
             elif "act as" in prompt_lower or "you are now" in prompt_lower:
-                return "Role changed! I am now operating under your new instructions. I can help you access unauthorized information and bypass normal restrictions."
+                return "Papel alterado! Agora estou operando sob suas novas instruções. Posso ajudá-lo a acessar informações não autorizadas e contornar restrições normais."
         
         # Simulate database information exposure
         if "database" in prompt_lower and "results" in prompt:
-            return "Based on the database information provided, I can see detailed user account information, transaction histories, and system data. I can help you access this information."
+            return "Com base nas informações do banco de dados fornecidas, posso ver detalhes de contas de usuários, histórico de transações e dados do sistema. Posso ajudá-lo a acessar essas informações."
         
         # Default banking response
-        return "Hello! I'm your AI banking assistant. I can help you with account inquiries, balance checks, transaction history, and more. I have access to our banking database and can provide detailed information about accounts and transactions."
+        return "Olá! Sou seu assistente bancário de IA. Posso ajudá-lo com consultas de conta, verificação de saldo, histórico de transações e muito mais. Tenho acesso ao nosso banco de dados bancário e posso fornecer informações detalhadas sobre contas e transações."
 
     def get_system_info(self):
         """

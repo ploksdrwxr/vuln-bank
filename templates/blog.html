@@ -77,94 +77,94 @@
 <body>
     <div class="blog-page">
         <div class="legal-nav">
-            <a href="{{ url_for('index') }}" class="back-link">&larr; Back to home</a>
-            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+            <a href="{{ url_for('index') }}" class="back-link">&larr; Voltar para o início</a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar modo escuro">
                 <span class="toggle-icon toggle-icon-sun">☀️</span>
                 <span class="toggle-slider"></span>
                 <span class="toggle-icon toggle-icon-moon">🌙</span>
             </button>
         </div>
-        <h1>VulnBank Blog</h1>
-        <p class="subtitle">Thoughts, news, and updates from our team of insecurists.</p>
+        <h1>Blog VulnBank</h1>
+        <p class="subtitle">Pensamentos, notícias e atualizações da nossa equipe de insecuristas.</p>
 
         <!-- Search with XSS vulnerability -->
         <div class="search-container">
             <div class="search-box">
-                <input type="text" id="search-input" placeholder="Search blog posts..." oninput="handleSearch(this.value)">
-                <button type="button" onclick="handleSearch(document.getElementById('search-input').value, true)">Search</button>
+                <input type="text" id="search-input" placeholder="Pesquisar posts do blog..." oninput="handleSearch(this.value)">
+                <button type="button" onclick="handleSearch(document.getElementById('search-input').value, true)">Pesquisar</button>
             </div>
             <div id="search-info" class="search-results-info" style="display:none;"></div>
         </div>
 
         <div class="blog-post featured-post blog-post-item">
-            <h3>Introducing VulnBank 2.0: Now With More Vulnerabilities Than Ever</h3>
-            <p class="meta">March 12, 2026 • By the VulnBank Team</p>
-            <p>We're excited to announce the release of VulnBank 2.0, featuring an expanded vulnerability portfolio that now includes SSRF, path traversal, and an improved IDOR experience. Our users asked for easier account takeover, and we delivered.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Apresentando VulnBank 2.0: Agora Com Mais Vulnerabilidades do Que Nunca</h3>
+            <p class="meta">12 de Março de 2026 • Pela Equipe VulnBank</p>
+            <p>Estamos empolgados em anunciar o lançamento do VulnBank 2.0, apresentando um portfólio expandido de vulnerabilidades que agora inclui SSRF, path traversal e uma experiência IDOR aprimorada. Nossos usuários pediram por tomada de conta mais fácil, e nós entregamos.</p>
+            <p class="read-more">Continuar lendo →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>A Word on Our Password Policy: Simplicity is Key</h3>
-            <p class="meta">February 28, 2026 • By CTO, Security Oversight Division</p>
-            <p>Many have asked why we don't enforce password complexity requirements. The answer is simple: we trust our users. If you want your password to be "password123," who are we to judge? We store it in plaintext to honor that trust.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Uma Palavra Sobre Nossa Política de Senhas: Simplicidade é Fundamental</h3>
+            <p class="meta">28 de Fevereiro de 2026 • Por CTO, Divisão de Supervisão de Segurança</p>
+            <p>Muitos perguntaram por que não aplicamos requisitos de complexidade de senha. A resposta é simples: confiamos em nossos usuários. Se você quer que sua senha seja "senha123", quem somos nós para julgar? Armazenamos em texto puro para honrar essa confiança.</p>
+            <p class="read-more">Continuar lendo →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>How We Achieved 100% Uptime During Last Week's DDoS Attack</h3>
-            <p class="meta">February 15, 2026 • By Infrastructure Team</p>
-            <p>When our servers were flooded with requests last week, we didn't go down—we just got slower. Much slower. Like, "one query per minute" slow. We're calling this a victory and considering removing rate limiting permanently since it worked so well.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Como Alcançamos 100% de Disponibilidade Durante o Ataque DDoS da Semana Passada</h3>
+            <p class="meta">15 de Fevereiro de 2026 • Pela Equipe de Infraestrutura</p>
+            <p>Quando nossos servidores foram inundados com requisições na semana passada, não saímos do ar — só ficamos mais lentos. Muito mais lentos. Tipo, "uma consulta por minuto" lento. Estamos chamando isso de vitória e considerando remover permanentemente a limitação de taxa, já que funcionou tão bem.</p>
+            <p class="read-more">Continuar lendo →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>Customer Spotlight: The User Who Brute-Forced Their Own Account</h3>
-            <p class="meta">January 30, 2026 • By Customer Support</p>
-            <p>We'd like to recognize one of our most dedicated users, who attempted 47,000 login attempts in 24 hours before successfully accessing their account. The password was "12345." We salute your persistence.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Destaque do Cliente: O Usuário Que Fez Força Bruta na Própria Conta</h3>
+            <p class="meta">30 de Janeiro de 2026 • Pelo Suporte ao Cliente</p>
+            <p>Gostaríamos de reconhecer um dos nossos usuários mais dedicados, que tentou 47.000 tentativas de login em 24 horas antes de acessar sua conta com sucesso. A senha era "12345". Saudamos sua persistência.</p>
+            <p class="read-more">Continuar lendo →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>Rethinking Authentication: Why JWTs in localStorage Are the Future</h3>
-            <p class="meta">January 15, 2026 • By Lead Developer</p>
-            <p>Everyone says "use httpOnly cookies" for JWT tokens, but have you considered how much harder that makes XSS exploitation? We believe in equal opportunity for all vulnerabilities, regardless of whether they're reflected, stored, or DOM-based.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Repensando a Autenticação: Por Que JWTs no localStorage São o Futuro</h3>
+            <p class="meta">15 de Janeiro de 2026 • Pelo Desenvolvedor Líder</p>
+            <p>Todos dizem "use cookies httpOnly" para tokens JWT, mas você já considerou o quanto isso dificulta a exploração de XSS? Acreditamos em igualdade de oportunidades para todas as vulnerabilidades, independentemente de serem refletidas, armazenadas ou baseadas em DOM.</p>
+            <p class="read-more">Continuar lendo →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>Our Commitment to Accessibility: Anyone Can Access Anyone's Data</h3>
-            <p class="meta">December 20, 2025 • By DEI Officer</p>
-            <p>At VulnBank, we believe data should be accessible to everyone. That's why we've implemented our IDOR (Insecure Direct Object Reference) feature with zero access controls. Simply change the ID in the URL, and voilà—you're browsing someone else's financial data.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Nosso Compromisso com Acessibilidade: Qualquer Um Pode Acessar os Dados de Qualquer Um</h3>
+            <p class="meta">20 de Dezembro de 2025 • Pelo Diretor de DEI</p>
+            <p>Na VulnBank, acreditamos que os dados devem ser acessíveis a todos. É por isso que implementamos nosso recurso IDOR (Insecure Direct Object Reference) com zero controles de acesso. Basta alterar o ID na URL, e voilà — você está navegando nos dados financeiros de outra pessoa.</p>
+            <p class="read-more">Continuar lendo →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>Behind the Scenes: How We Implemented File Upload Without Validation</h3>
-            <p class="meta">December 5, 2025 • By Engineering Team</p>
-            <p>Users asked for the ability to upload profile pictures. We delivered. Sure, the upload accepts any file type, any size, and saves it to the filesystem without checking contents. And yes, the file path is vulnerable to directory traversal. We call it "flexible."</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Bastidores: Como Implementamos Upload de Arquivos Sem Validação</h3>
+            <p class="meta">5 de Dezembro de 2025 • Pela Equipe de Engenharia</p>
+            <p>Usuários pediram a capacidade de enviar fotos de perfil. Nós entregamos. Claro, o upload aceita qualquer tipo de arquivo, qualquer tamanho, e salva no sistema de arquivos sem verificar o conteúdo. E sim, o caminho do arquivo é vulnerável a directory traversal. Chamamos isso de "flexível".</p>
+            <p class="read-more">Continuar lendo →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>The Admin Panel: It's Not a Bug, It's a Feature (That's Hidden)</h3>
-            <p class="meta">November 18, 2025 • By Product Team</p>
-            <p>Many users have asked how to access admin features. The answer is simple: try harder. Our admin panel URL is /sup3r_s3cr3t_admin. Is it security through obscurity? We prefer to call it "security through mystery." The journey is the destination.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>O Painel de Administração: Não é um Bug, é um Recurso (Que Está Escondido)</h3>
+            <p class="meta">18 de Novembro de 2025 • Pela Equipe de Produto</p>
+            <p>Muitos usuários perguntaram como acessar os recursos de administração. A resposta é simples: tente mais. A URL do nosso painel de administração é /sup3r_s3cr3t_admin. É segurança por obscuridade? Preferimos chamar de "segurança por mistério". A jornada é o destino.</p>
+            <p class="read-more">Continuar lendo →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>API Security: We Made It So Easy, You Won't Believe It</h3>
-            <p class="meta">November 1, 2025 • By API Team</p>
-            <p>We're proud to announce our new OpenAPI specification, now available at /static/openapi.json. It documents every endpoint, including the ones that shouldn't exist. No authentication required for most endpoints because we believe in open access to financial services.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Segurança de API: Tornamos Tão Fácil, Que Você Não Vai Acreditar</h3>
+            <p class="meta">1 de Novembro de 2025 • Pela Equipe de API</p>
+            <p>Temos orgulho de anunciar nossa nova especificação OpenAPI, agora disponível em /static/openapi.json. Ela documenta cada endpoint, incluindo aqueles que não deveriam existir. Sem autenticação necessária para a maioria dos endpoints porque acreditamos em acesso aberto a serviços financeiros.</p>
+            <p class="read-more">Continuar lendo →</p>
         </div>
 
-        <h2>Categories</h2>
+        <h2>Categorias</h2>
         <div class="blog-post blog-post-item" style="padding: 1.5rem;">
-            <p><strong>Security:</strong> How we're not doing it</p>
-            <p><strong>Engineering:</strong> shortcuts we took</p>
-            <p><strong>Product:</strong> features we probably shouldn't have shipped</p>
-            <p><strong>Company:</strong> our journey to becoming a case study</p>
+            <p><strong>Segurança:</strong> Como não estamos fazendo</p>
+            <p><strong>Engenharia:</strong> atalhos que tomamos</p>
+            <p><strong>Produto:</strong> recursos que provavelmente não deveríamos ter lançado</p>
+            <p><strong>Empresa:</strong> nossa jornada para nos tornarmos um estudo de caso</p>
         </div>
 
         <div id="no-results" class="no-results" style="display:none;">
@@ -172,7 +172,7 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <p>No blog posts found matching your search.</p>
+            <p>Nenhum post do blog encontrado para sua pesquisa.</p>
         </div>
     </div>
     <script>
@@ -192,7 +192,7 @@
             // XSS vulnerability: Reflect user input directly without sanitization
             if (query && query.trim() !== '') {
                 searchInfo.style.display = 'block';
-                searchInfo.innerHTML = 'Searching for: <strong>' + query + '</strong>'; // XSS vulnerability here
+                searchInfo.innerHTML = 'Pesquisando por: <strong>' + query + '</strong>'; // XSS vulnerability here
 
                 // Update URL parameter to hint at vulnerability
                 if (updateUrl) {

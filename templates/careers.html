@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Careers - VulnBank</title>
+    <title>Carreiras - VulnBank</title>
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -71,136 +71,136 @@
 <body>
     <div class="careers-page">
         <div class="legal-nav">
-            <a href="{{ url_for('index') }}" class="back-link">&larr; Back to home</a>
-            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+            <a href="{{ url_for('index') }}" class="back-link">&larr; Voltar para o início</a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar modo escuro">
                 <span class="toggle-icon toggle-icon-sun">☀️</span>
                 <span class="toggle-slider"></span>
                 <span class="toggle-icon toggle-icon-moon">🌙</span>
             </button>
         </div>
-        <h1>Careers</h1>
-        <p class="subtitle">Join our team of dedicated professionals working tirelessly to create the most vulnerable banking application possible.</p>
+        <h1>Carreiras</h1>
+        <p class="subtitle">Junte-se à nossa equipe de profissionais dedicados trabalhando incansavelmente para criar a aplicação bancária mais vulnerável possível.</p>
 
         <!-- Search with XSS vulnerability -->
         <div class="search-container">
             <div class="search-box">
-                <input type="text" id="search-input" placeholder="Search open positions..." oninput="handleSearch(this.value)">
-                <button type="button" onclick="handleSearch(document.getElementById('search-input').value, true)">Search</button>
+                <input type="text" id="search-input" placeholder="Pesquisar vagas abertas..." oninput="handleSearch(this.value)">
+                <button type="button" onclick="handleSearch(document.getElementById('search-input').value, true)">Pesquisar</button>
             </div>
             <div id="search-info" class="search-results-info" style="display:none;"></div>
         </div>
 
-        <h2>Why Work at VulnBank?</h2>
-        <p>We offer a unique opportunity to work on cutting-edge security challenges every single day. Our commitment to insecurity means you'll never face a boring day of "secure coding." We're not just breaking things—we're leaving them broken in creative ways.</p>
+        <h2>Por Que Trabalhar na VulnBank?</h2>
+        <p>Oferecemos uma oportunidade única de trabalhar em desafios de segurança de ponta todos os dias. Nosso compromisso com a insegurança significa que você nunca enfrentará um dia entediante de "codificação segura". Não estamos apenas quebrando coisas — estamos deixando-as quebradas de maneiras criativas.</p>
 
         <div class="benefits">
             <div class="benefit-card">
-                <h4>Job Security</h4>
-                <p>With zero rate limiting, no input validation, and intentional vulnerabilities, our job security is guaranteed. We'll always need developers to "maintain" our unique security posture.</p>
+                <h4>Segurança no Emprego</h4>
+                <p>Com zero limitação de taxa, sem validação de entrada e vulnerabilidades intencionais, nossa segurança no emprego é garantida. Sempre precisaremos de desenvolvedores para "manter" nossa postura única de segurança.</p>
             </div>
             <div class="benefit-card">
-                <h4>Learning Opportunities</h4>
-                <p>Every bug report is a learning opportunity! Our users generously find vulnerabilities we didn't even know we had. It's like having a free penetration testing team.</p>
+                <h4>Oportunidades de Aprendizado</h4>
+                <p>Cada relatório de bug é uma oportunidade de aprendizado! Nossos usuários generosamente encontram vulnerabilidades que nem sabíamos que tínhamos. É como ter uma equipe gratuita de testes de penetração.</p>
             </div>
             <div class="benefit-card">
-                <h4>Work-Life Balance</h4>
-                <p>We don't believe in on-call rotations because our incidents are permanent. Once a vulnerability is deployed, it stays deployed. No patches means no page notifications at 3 AM.</p>
+                <h4>Equilíbrio Trabalho-Vida</h4>
+                <p>Não acreditamos em plantões porque nossos incidentes são permanentes. Uma vez que uma vulnerabilidade é implantada, ela permanece implantada. Sem patches significa sem notificações de página às 3 da manhã.</p>
             </div>
             <div class="benefit-card">
-                <h4>Open Source Culture</h4>
-                <p>Our source code is basically open source anyway. Anyone who can enumerate our directories can read it. We embrace transparency through negligence.</p>
+                <h4>Cultura Open Source</h4>
+                <p>Nosso código-fonte é basicamente open source de qualquer jeito. Qualquer um que consiga enumerar nossos diretórios pode lê-lo. Abraçamos a transparência através da negligência.</p>
             </div>
         </div>
 
-        <h2>Open Positions</h2>
+        <h2>Vagas Abertas</h2>
 
         <div class="opening job-opening-item">
-            <h3>Security Engineer</h3>
-            <span class="department">Engineering</span>
-            <p>We're looking for someone to own our security strategy. The ideal candidate will not ask questions like "why is the admin panel at /sup3r_s3cr3t_admin" or "can we please hash the passwords." This role is mostly ceremonial.</p>
-            <p><strong>Responsibilities:</strong></p>
+            <h3>Engenheiro de Segurança</h3>
+            <span class="department">Engenharia</span>
+            <p>Estamos procurando alguém para assumir nossa estratégia de segurança. O candidato ideal não fará perguntas como "por que o painel de administração está em /sup3r_s3cr3t_admin" ou "podemos por favor fazer hash das senhas". Este cargo é principalmente cerimonial.</p>
+            <p><strong>Responsabilidades:</strong></p>
             <ul>
-                <li>Write blog posts about how "security is a journey"</li>
-                <li>Nod thoughtfully during code reviews when someone suggests encrypting data</li>
-                <li>Occasionally update the "last breached" timestamp on our homepage</li>
-                <li>Explain to management why we can't fix the XSS that allows users to steal other users' JWT tokens</li>
+                <li>Escrever posts de blog sobre como "segurança é uma jornada"</li>
+                <li>Acenar pensativamente durante revisões de código quando alguém sugerir criptografar dados</li>
+                <li>Atualizar ocasionalmente o timestamp de "última violação" na nossa página inicial</li>
+                <li>Explicar para a gerência por que não podemos corrigir o XSS que permite que usuários roubem tokens JWT de outros usuários</li>
             </ul>
-            <p><strong>Requirements:</strong></p>
+            <p><strong>Requisitos:</strong></p>
             <ul>
-                <li>Must believe that "security through obscurity" is a valid strategy</li>
-                <li>Ability to say "we'll fix it in v2" with a straight face</li>
-                <li>Comfortable explaining to customers why their passwords appear in breach databases</li>
+                <li>Deve acreditar que "segurança por obscuridade" é uma estratégia válida</li>
+                <li>Capacidade de dizer "vamos corrigir na v2" com cara séria</li>
+                <li>Confortável em explicar aos clientes por que suas senhas aparecem em bancos de dados de violações</li>
             </ul>
         </div>
 
         <div class="opening job-opening-item">
-            <h3>Backend Developer</h3>
-            <span class="department">Engineering</span>
-            <p>Join our team of hardworking developers building the future of vulnerable banking. We practice "agile" development in the truest sense—we pivot quickly when someone discovers our credentials table.</p>
-            <p><strong>Responsibilities:</strong></p>
+            <h3>Desenvolvedor Backend</h3>
+            <span class="department">Engenharia</span>
+            <p>Junte-se à nossa equipe de desenvolvedores trabalhadores construindo o futuro do banco vulnerável. Praticamos desenvolvimento "ágil" no sentido mais verdadeiro — pivotamos rapidamente quando alguém descobre nossa tabela de credenciais.</p>
+            <p><strong>Responsabilidades:</strong></p>
             <ul>
-                <li>Write SQL queries directly from user input—it's faster, and what could go wrong?</li>
-                <li>Implement new features without testing, because our users will test them for us</li>
-                <li>Avoid using security linters that flag "intentional vulnerabilities"</li>
-                <li>Respond to GitHub issues with "works on my machine"</li>
+                <li>Escrever consultas SQL diretamente a partir da entrada do usuário — é mais rápido, e o que poderia dar errado?</li>
+                <li>Implementar novos recursos sem testar, porque nossos usuários testarão para nós</li>
+                <li>Evitar usar linters de segurança que sinalizam "vulnerabilidades intencionais"</li>
+                <li>Responder a issues do GitHub com "funciona na minha máquina"</li>
             </ul>
-            <p><strong>Requirements:</strong></p>
+            <p><strong>Requisitos:</strong></p>
             <ul>
-                <li>Experience with string concatenation in SQL queries</li>
-                <li>Familiarity with storing secrets in environment variables (and then committing them)</li>
-                <li>Ability to implement authentication without reading any documentation on the subject</li>
-                <li>Must think JWT stands for "Just Trust Us"</li>
-            </ul>
-        </div>
-
-        <div class="opening job-opening-item">
-            <h3>DevOps Engineer</h3>
-            <span class="department">Infrastructure</span>
-            <p>Our infrastructure is as secure as our application, which is to say: not very. We're seeking someone to maintain our delicate balance of "it works" and "it's catastrophically broken."</p>
-            <p><strong>Responsibilities:</strong></p>
-            <ul>
-                <li>Deploy code to production without testing it first</li>
-                <li>Ensure our servers remain accessible to everyone, including unauthorized users</li>
-                <li>Set up monitoring that we will ignore</li>
-                <li>Occasionally restart the server when memory usage hits 100% due to an infinite loop we can't find</li>
-            </ul>
-            <p><strong>Requirements:</strong></p>
-            <ul>
-                <li>Experience with servers that have been compromised multiple times</li>
-                <li>Familiarity with the phrase "we'll add authentication later"</li>
-                <li>Comfortable debugging production issues while users are actively exploiting them</li>
+                <li>Experiência com concatenação de strings em consultas SQL</li>
+                <li>Familiaridade com armazenar segredos em variáveis de ambiente (e depois commitá-los)</li>
+                <li>Capacidade de implementar autenticação sem ler nenhuma documentação sobre o assunto</li>
+                <li>Deve pensar que JWT significa "Just Trust Us" (Apenas Confie em Nós)</li>
             </ul>
         </div>
 
         <div class="opening job-opening-item">
-            <h3>Customer Support Specialist</h3>
-            <span class="department">Support</span>
-            <p>You'll be the first line of defense when customers notice their balance has changed unexpectedly. This role requires patience, empathy, and a willingness to say "we're looking into it" indefinitely.</p>
-            <p><strong>Responsibilities:</strong></p>
+            <h3>Engenheiro DevOps</h3>
+            <span class="department">Infraestrutura</span>
+            <p>Nossa infraestrutura é tão segura quanto nossa aplicação, o que quer dizer: não muito. Estamos buscando alguém para manter nosso delicado equilíbrio de "funciona" e "está catastroficamente quebrado".</p>
+            <p><strong>Responsabilidades:</strong></p>
             <ul>
-                <li>Help users recover accounts after someone guessed their password</li>
-                <li>Explain that unauthorized transactions are "features"</li>
-                <li>Respond to emails asking why our app appears on hacking forums</li>
-                <li>Forward vulnerability reports to /dev/null</li>
+                <li>Implantar código em produção sem testar primeiro</li>
+                <li>Garantir que nossos servidores permaneçam acessíveis a todos, incluindo usuários não autorizados</li>
+                <li>Configurar monitoramento que iremos ignorar</li>
+                <li>Ocasionalmente reiniciar o servidor quando o uso de memória atingir 100% devido a um loop infinito que não conseguimos encontrar</li>
             </ul>
-            <p><strong>Requirements:</strong></p>
+            <p><strong>Requisitos:</strong></p>
             <ul>
-                <li>Ability to say "your security is important to us" without laughing</li>
-                <li>Experience writing emails that don't admit fault</li>
-                <li>Knowledge of copypaste templates for "we take your privacy seriously"</li>
-                <li>Must not have a background in security (it would only be frustrating)</li>
+                <li>Experiência com servidores que foram comprometidos múltiplas vezes</li>
+                <li>Familiaridade com a frase "vamos adicionar autenticação depois"</li>
+                <li>Confortável em depurar problemas de produção enquanto usuários estão ativamente os explorando</li>
             </ul>
         </div>
 
-        <h2>How to Apply</h2>
-        <p>Email your resume to <code>careers@vulnbank.example</code>. Please include a cover letter explaining which vulnerability you're most excited to exploit. Bonus points if you submit your application via SQL injection in our contact form—shows initiative!</p>
+        <div class="opening job-opening-item">
+            <h3>Especialista em Suporte ao Cliente</h3>
+            <span class="department">Suporte</span>
+            <p>Você será a primeira linha de defesa quando os clientes perceberem que seu saldo mudou inesperadamente. Este cargo requer paciência, empatia e disposição para dizer "estamos verificando" indefinidamente.</p>
+            <p><strong>Responsabilidades:</strong></p>
+            <ul>
+                <li>Ajudar usuários a recuperar contas depois que alguém adivinhou sua senha</li>
+                <li>Explicar que transações não autorizadas são "recursos"</li>
+                <li>Responder a e-mails perguntando por que nosso app aparece em fóruns de hacking</li>
+                <li>Encaminhar relatórios de vulnerabilidade para /dev/null</li>
+            </ul>
+            <p><strong>Requisitos:</strong></p>
+            <ul>
+                <li>Capacidade de dizer "sua segurança é importante para nós" sem rir</li>
+                <li>Experiência em escrever e-mails que não admitem culpa</li>
+                <li>Conhecimento de modelos de copiar e colar para "levamos sua privacidade a sério"</li>
+                <li>Não deve ter experiência em segurança (seria apenas frustrante)</li>
+            </ul>
+        </div>
+
+        <h2>Como se Candidatar</h2>
+        <p>Envie seu currículo por e-mail para <code>careers@vulnbank.example</code>. Inclua uma carta de apresentação explicando qual vulnerabilidade você está mais animado para explorar. Pontos extras se você enviar sua candidatura via injeção SQL no nosso formulário de contato — mostra iniciativa!</p>
 
         <div id="no-results" class="no-results" style="display:none;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <p>No positions found matching your search.</p>
+            <p>Nenhuma vaga encontrada para sua pesquisa.</p>
         </div>
     </div>
     <script>
@@ -220,7 +220,7 @@
             // XSS vulnerability: Reflect user input directly without sanitization
             if (query && query.trim() !== '') {
                 searchInfo.style.display = 'block';
-                searchInfo.innerHTML = 'Searching for: <strong>' + query + '</strong>'; // XSS vulnerability here
+                searchInfo.innerHTML = 'Pesquisando por: <strong>' + query + '</strong>'; // XSS vulnerability here
 
                 // Update URL parameter to hint at vulnerability
                 if (updateUrl) {

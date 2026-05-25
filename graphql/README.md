@@ -1,9 +1,9 @@
-# GraphQL Queries
+# Consultas GraphQL
 
-This folder contains example GraphQL operations for the transaction analytics endpoint.
+Esta pasta contém operações GraphQL de exemplo para o endpoint de análise de transações.
 
 - Endpoint: `POST /graphql`
 - Auth: `Authorization: Bearer <jwt>`
-- Introspection: enabled
+- Introspecção: habilitada
 
-Standard users can query their own account summary. Admins can query global metrics or target a specific account with `accountNumber`.
+Usuários padrão podem consultar o resumo da sua própria conta. Administradores podem consultar métricas globais ou direcionar uma conta específica com `accountNumber`.

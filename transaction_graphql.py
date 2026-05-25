@@ -47,7 +47,7 @@ def _load_user_actor(user_id):
     )
 
     if not rows:
-        raise GraphQLError('Authenticated user could not be loaded.')
+        raise GraphQLError('Usuário autenticado não pôde ser carregado.')
 
     actor = rows[0]
     return {
@@ -63,9 +63,9 @@ def _resolve_scope(actor, requested_account_number):
         if actor['is_admin'] or requested_account_number == actor['account_number']:
             scoped_actor = _load_actor_by_account_number(requested_account_number)
             if not scoped_actor:
-                raise GraphQLError('Account not found.')
+                raise GraphQLError('Conta não encontrada.')
             return scoped_actor['account_number'], 'account', scoped_actor['id']
-        raise GraphQLError('You can only query your own transaction summary.')
+        raise GraphQLError('Você só pode consultar o resumo de suas próprias transações.')
 
     if actor['is_admin']:
         return None, 'global', None
@@ -254,7 +254,7 @@ class Query(graphene.ObjectType):
     def resolve_transaction_summary(self, info, account_number=None, limit=5):
         current_user = (info.context or {}).get('current_user')
         if not current_user:
-            raise GraphQLError('Authentication required.')
+            raise GraphQLError('Autenticação necessária.')
 
         actor = _load_user_actor(current_user['user_id'])
         scoped_account_number, scope, scoped_user_id = _resolve_scope(actor, account_number)

@@ -66,15 +66,15 @@ function dismissToast(toast) {
     });
 }
 
-function showSuccess(message, title = 'Success') {
+function showSuccess(message, title = 'Sucesso') {
     showToast('success', title, message);
 }
 
-function showError(message, title = 'Error') {
+function showError(message, title = 'Erro') {
     showToast('error', title, message);
 }
 
-function showWarning(message, title = 'Warning') {
+function showWarning(message, title = 'Aviso') {
     showToast('warning', title, message);
 }
 
@@ -86,7 +86,7 @@ function showWarning(message, title = 'Warning') {
 document.addEventListener('DOMContentLoaded', function() {
     const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
     const today = new Date();
-    document.getElementById('current-date').textContent = today.toLocaleDateString('en-US', options);
+    document.getElementById('current-date').textContent = today.toLocaleDateString('pt-BR', options);
 });
 
 // Vulnerability: Token stored in localStorage
@@ -204,7 +204,7 @@ async function handleTransfer(event) {
         if (data.status === 'success') {
             // Update balance
             setMainBalanceValue(data.new_balance);
-            showSuccess(data.message, 'Transfer Successful');
+            showSuccess(data.message, 'Transferência Bem-Sucedida');
 
             // Refresh transactions
             fetchTransactions();
@@ -212,10 +212,10 @@ async function handleTransfer(event) {
             // Clear form
             event.target.reset();
         } else {
-            showError(data.message, 'Transfer Failed');
+            showError(data.message, 'Falha na Transferência');
         }
     } catch (error) {
-        showError('Transfer failed. Please try again.', 'Transfer Failed');
+        showError('Falha na transferência. Tente novamente.', 'Falha na Transferência');
     }
 }
 
@@ -238,7 +238,7 @@ async function handleLoanRequest(event) {
 
         const data = await response.json();
         if (data.status === 'success') {
-            showSuccess('Loan requested successfully, our staff will review and approve!', 'Loan Requested');
+            showSuccess('Empréstimo solicitado com sucesso. Nossa equipe irá revisar e aprovar!', 'Empréstimo Solicitado');
 
             // Check if loans section exists, if not create it
             let loansSection = document.querySelector('.loans-section');
@@ -248,11 +248,11 @@ async function handleLoanRequest(event) {
                 loansSection.className = 'loans-section';
                 loansSection.style.marginTop = '2rem';
                 loansSection.innerHTML = `
-                    <h3 style="margin-bottom: 1rem;">Your Loan Applications</h3>
+                    <h3 style="margin-bottom: 1rem;">Suas Solicitações de Empréstimo</h3>
                     <table>
                         <thead>
                             <tr>
-                                <th>Amount</th>
+                                <th>Valor</th>
                                 <th>Status</th>
                             </tr>
                         </thead>
@@ -268,17 +268,17 @@ async function handleLoanRequest(event) {
             const newRow = document.createElement('tr');
             newRow.innerHTML = `
                 <td>$${jsonData.amount}</td>
-                <td><span class="status-pending">pending</span></td>
+                <td><span class="status-pending">pendente</span></td>
             `;
             loansTableBody.appendChild(newRow);
             
             // Clear form
             event.target.reset();
         } else {
-            showError(data.message, 'Loan Request Failed');
+            showError(data.message, 'Falha na Solicitação de Empréstimo');
         }
     } catch (error) {
-        showError('Loan request failed. Please try again.', 'Loan Request Failed');
+        showError('Falha na solicitação de empréstimo. Tente novamente.', 'Falha na Solicitação de Empréstimo');
     }
 }
 
@@ -301,7 +301,7 @@ async function handleProfileUpload(event) {
             // Vulnerability: No sanitization of file_path
             const img = document.getElementById('profile-picture');
             img.src = '/' + data.file_path + '?v=' + new Date().getTime(); // Prevent caching
-            document.getElementById('upload-message').innerText = 'Upload successful!';
+            document.getElementById('upload-message').innerText = 'Upload realizado com sucesso!';
             document.getElementById('upload-message').style.color = 'green';
             event.target.reset();
         } else {
@@ -309,14 +309,14 @@ async function handleProfileUpload(event) {
             document.getElementById('upload-message').style.color = 'red';
         }
     } catch (error) {
-        document.getElementById('upload-message').innerText = 'Upload failed';
+        document.getElementById('upload-message').innerText = 'Falha no upload';
         document.getElementById('upload-message').style.color = 'red';
     }
 }
 
 // Import profile picture from URL (Intentionally Vulnerable to SSRF)
 async function handleProfileUrlImport() {
-    const imageUrl = prompt('Enter image URL to import as your profile picture:');
+    const imageUrl = prompt('Insira a URL da imagem para importar como sua foto de perfil:');
     if (!imageUrl) return;
 
     try {
@@ -333,14 +333,14 @@ async function handleProfileUrlImport() {
         if (data.status === 'success') {
             const img = document.getElementById('profile-picture');
             img.src = '/' + data.file_path + '?v=' + new Date().getTime();
-            document.getElementById('upload-message').innerText = 'Imported from URL successfully!';
+            document.getElementById('upload-message').innerText = 'Importado da URL com sucesso!';
             document.getElementById('upload-message').style.color = 'green';
         } else {
-            document.getElementById('upload-message').innerText = data.message || 'Import failed';
+            document.getElementById('upload-message').innerText = data.message || 'Falha na importação';
             document.getElementById('upload-message').style.color = 'red';
         }
     } catch (error) {
-        document.getElementById('upload-message').innerText = 'Import failed';
+        document.getElementById('upload-message').innerText = 'Falha na importação';
         document.getElementById('upload-message').style.color = 'red';
     }
 }
@@ -370,14 +370,14 @@ async function handleBioUpdate(event) {
                 bioDisplay.innerHTML = bio; // Direct innerHTML assignment - XSS!
             }
 
-            document.getElementById('bio-message').innerText = 'Bio updated successfully!';
+            document.getElementById('bio-message').innerText = 'Bio atualizada com sucesso!';
             document.getElementById('bio-message').style.color = 'green';
         } else {
-            document.getElementById('bio-message').innerText = data.message || 'Update failed';
+            document.getElementById('bio-message').innerText = data.message || 'Falha na atualização';
             document.getElementById('bio-message').style.color = 'red';
         }
     } catch (error) {
-        document.getElementById('bio-message').innerText = 'Update failed';
+        document.getElementById('bio-message').innerText = 'Falha na atualização';
         document.getElementById('bio-message').style.color = 'red';
     }
 }
@@ -397,20 +397,20 @@ async function fetchTransactions() {
         const data = await response.json();
         if (data.status === 'success') {
             if (data.transactions.length === 0) {
-                document.getElementById('transaction-list').innerHTML = '<p style="text-align: center; padding: 2rem;">No transactions found</p>';
+                document.getElementById('transaction-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Nenhuma transação encontrada</p>';
                 return;
             }
             
             // Vulnerability: innerHTML used with unsanitized data
             const transactionHtml = data.transactions.map(t => {
                 const isOutgoing = t.from_account === accountNumber;
-                const transactionType = isOutgoing ? 'sent' : 'received';
+                const transactionType = isOutgoing ? 'enviada' : 'recebida';
                 
                 return `
                     <div class="transaction-item ${transactionType}">
                         <div class="transaction-details">
                             <div class="transaction-account">
-                                ${isOutgoing ? 'To: ' + t.to_account : 'From: ' + t.from_account}
+                                ${isOutgoing ? 'Para: ' + t.to_account : 'De: ' + t.from_account}
                             </div>
                             <div class="transaction-date">${t.timestamp}</div>
                             ${t.description ? `<div class="transaction-description">${t.description}</div>` : ''}
@@ -424,10 +424,10 @@ async function fetchTransactions() {
             
             document.getElementById('transaction-list').innerHTML = transactionHtml;
         } else {
-            document.getElementById('transaction-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Error loading transactions</p>';
+            document.getElementById('transaction-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Erro ao carregar transações</p>';
         }
     } catch (error) {
-        document.getElementById('transaction-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Error loading transactions</p>';
+        document.getElementById('transaction-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Erro ao carregar transações</p>';
     }
 }
 
@@ -489,17 +489,17 @@ async function fetchVirtualCards() {
             virtualCards = data.cards;
             renderVirtualCards();
         } else {
-            document.getElementById('virtual-cards-list').innerHTML = '<div class="cards-empty-state">No virtual cards found</div>';
+            document.getElementById('virtual-cards-list').innerHTML = '<div class="cards-empty-state">Nenhum cartão virtual encontrado</div>';
         }
     } catch (error) {
-        document.getElementById('virtual-cards-list').innerHTML = '<div class="cards-empty-state">Error loading virtual cards</div>';
+        document.getElementById('virtual-cards-list').innerHTML = '<div class="cards-empty-state">Erro ao carregar cartões virtuais</div>';
     }
 }
 
 function renderVirtualCards() {
     const container = document.getElementById('virtual-cards-list');
     if (virtualCards.length === 0) {
-        container.innerHTML = '<div class="cards-empty-state">No virtual cards found. Create one to get started.</div>';
+        container.innerHTML = '<div class="cards-empty-state">Nenhum cartão virtual encontrado. Crie um para começar.</div>';
         return;
     }
     
@@ -516,15 +516,15 @@ function renderVirtualCards() {
                 <div>CVV: ${card.cvv}</div>
             </div>
             <div class="card-balance-lines">
-                <div><span>Limit</span>${formatCurrencyAmount(card.limit, card.currency)}</div>
-                <div><span>Balance</span>${formatCurrencyAmount(card.balance, card.currency)}</div>
+                <div><span>Limite</span>${formatCurrencyAmount(card.limit, card.currency)}</div>
+                <div><span>Saldo</span>${formatCurrencyAmount(card.balance, card.currency)}</div>
             </div>
             <div class="card-actions">
-                <button onclick="showFundCardModal(${card.id})">Fund</button>
-                <button onclick="toggleCardFreeze(${card.id})">${card.is_frozen ? 'Unfreeze' : 'Freeze'}</button>
-                <button onclick="showCardDetails(${card.id})">Details</button>
-                <button onclick="showTransactionHistory(${card.id})">History</button>
-                <button onclick="showUpdateLimit(${card.id})">Update Limit</button>
+                <button onclick="showFundCardModal(${card.id})">Financiar</button>
+                <button onclick="toggleCardFreeze(${card.id})">${card.is_frozen ? 'Descongelar' : 'Congelar'}</button>
+                <button onclick="showCardDetails(${card.id})">Detalhes</button>
+                <button onclick="showTransactionHistory(${card.id})">Histórico</button>
+                <button onclick="showUpdateLimit(${card.id})">Atualizar Limite</button>
             </div>
         </div>
     `).join('');
@@ -554,7 +554,7 @@ function showCardDetails(cardId) {
     
     content.innerHTML = `
         <div class="form-group">
-            <label>Card Number</label>
+            <label>Número do Cartão</label>
             <p>${formatCardNumber(card.card_number)}</p>
         </div>
         <div class="form-group">
@@ -562,31 +562,31 @@ function showCardDetails(cardId) {
             <p>${card.cvv}</p>
         </div>
         <div class="form-group">
-            <label>Expiry Date</label>
+            <label>Data de Validade</label>
             <p>${card.expiry_date}</p>
         </div>
         <div class="form-group">
-            <label>Card Type</label>
+            <label>Tipo de Cartão</label>
             <p>${card.card_type}</p>
         </div>
         <div class="form-group">
-            <label>Currency</label>
+            <label>Moeda</label>
             <p>${card.currency || 'USD'}</p>
         </div>
         <div class="form-group">
-            <label>Current Limit</label>
+            <label>Limite Atual</label>
             <p>${formatCurrencyAmount(card.limit, card.currency)}</p>
         </div>
         <div class="form-group">
-            <label>Current Balance</label>
+            <label>Saldo Atual</label>
             <p>${formatCurrencyAmount(card.balance, card.currency)}</p>
         </div>
         <div class="form-group">
             <label>Status</label>
-            <p>${card.is_frozen ? 'Frozen' : 'Active'}</p>
+            <p>${card.is_frozen ? 'Congelado' : 'Ativo'}</p>
         </div>
         <div class="form-group">
-            <label>Created</label>
+            <label>Criado</label>
             <p>${new Date(card.created_at).toLocaleDateString()}</p>
         </div>
     `;
@@ -602,7 +602,7 @@ function updateCardLimitHelper() {
     const currency = document.getElementById('card_currency').value || 'USD';
     const helper = document.getElementById('cardLimitHelper');
     const limitInput = document.getElementById('card_limit');
-    helper.textContent = `Limits are stored in ${currency}. Funding still comes from your USD main balance.`;
+    helper.textContent = `Limites são armazenados em ${currency}. O financiamento ainda vem do seu saldo principal em USD.`;
     limitInput.step = getCardInputStep(currency);
 }
 
@@ -627,12 +627,12 @@ async function handleCreateCard(event) {
             hideCreateCardModal();
             await fetchVirtualCards();
 
-            showSuccess('Virtual card created successfully!', 'Card Created');
+            showSuccess('Cartão virtual criado com sucesso!', 'Cartão Criado');
         } else {
-            showError(data.message, 'Card Creation Failed');
+            showError(data.message, 'Falha na Criação do Cartão');
         }
     } catch (error) {
-        showError('Failed to create virtual card. Please try again.', 'Card Creation Failed');
+        showError('Falha ao criar cartão virtual. Tente novamente.', 'Falha na Criação do Cartão');
     }
 }
 
@@ -658,7 +658,7 @@ function hideFundCardModal() {
     modal.dataset.currency = 'USD';
     modal.dataset.cardId = '';
     document.getElementById('fundCardForm').reset();
-    document.getElementById('fundingPreview').textContent = 'Enter a USD amount to preview the converted card value.';
+    document.getElementById('fundingPreview').textContent = 'Informe um valor em USD para pré-visualizar o valor convertido no cartão.';
 }
 
 function updateFundingPreview() {
@@ -668,14 +668,14 @@ function updateFundingPreview() {
     const preview = document.getElementById('fundingPreview');
 
     if (usdAmount <= 0) {
-        preview.textContent = 'Enter a USD amount to preview the converted card value.';
+        preview.textContent = 'Informe um valor em USD para pré-visualizar o valor convertido no cartão.';
         return;
     }
 
     const convertedAmount = convertUsdToCardCurrency(usdAmount, currency);
     preview.textContent =
-        `${formatCurrencyAmount(usdAmount, 'USD')} from your main balance converts to ` +
-        `${formatCurrencyAmount(convertedAmount, currency)} on this ${currency} card.`;
+        `${formatCurrencyAmount(usdAmount, 'USD')} do seu saldo principal são convertidos para ` +
+        `${formatCurrencyAmount(convertedAmount, currency)} neste cartão ${currency}.`;
 }
 
 async function handleFundCard(event) {
@@ -700,14 +700,14 @@ async function handleFundCard(event) {
             await fetchVirtualCards();
             await fetchTransactions();
             showSuccess(
-                `${formatCurrencyAmount(data.funding.converted_amount, data.funding.card_currency)} added to your card from ${formatCurrencyAmount(data.funding.usd_amount, 'USD')}.`,
-                'Card Funded'
+                `${formatCurrencyAmount(data.funding.converted_amount, data.funding.card_currency)} adicionados ao seu cartão de ${formatCurrencyAmount(data.funding.usd_amount, 'USD')}.`,
+                'Cartão Financiado'
             );
         } else {
-            showError(data.message, 'Funding Failed');
+            showError(data.message, 'Falha no Financiamento');
         }
     } catch (error) {
-        showError('Failed to fund virtual card. Please try again.', 'Funding Failed');
+        showError('Falha ao financiar cartão virtual. Tente novamente.', 'Falha no Financiamento');
     }
 }
 
@@ -724,10 +724,10 @@ async function toggleCardFreeze(cardId) {
         if (data.status === 'success') {
             await fetchVirtualCards();
         } else {
-            showError(data.message, 'Action Failed');
+            showError(data.message, 'Falha na Ação');
         }
     } catch (error) {
-        showError('Failed to freeze/unfreeze card. Please try again.', 'Action Failed');
+        showError('Falha ao congelar/descongelar cartão. Tente novamente.', 'Falha na Ação');
     }
 }
 
@@ -745,13 +745,13 @@ async function showTransactionHistory(cardId) {
             const content = document.getElementById('cardDetailsContent');
             
             if (data.transactions.length === 0) {
-                content.innerHTML = '<p style="text-align: center; padding: 1rem;">No transactions found for this card</p>';
+                content.innerHTML = '<p style="text-align: center; padding: 1rem;">Nenhuma transação encontrada para este cartão</p>';
                 modal.style.display = 'flex';
                 return;
             }
             
             content.innerHTML = `
-                <h4>Transaction History</h4>
+                <h4>Histórico de Transações</h4>
                 <div class="transaction-list">
                     ${data.transactions.map(t => `
                         <div class="transaction-item">
@@ -767,10 +767,10 @@ async function showTransactionHistory(cardId) {
             
             modal.style.display = 'flex';
         } else {
-            showError(data.message, 'Failed to Load History');
+            showError(data.message, 'Falha ao Carregar Histórico');
         }
     } catch (error) {
-        showError('Failed to load transaction history. Please try again.', 'Failed to Load History');
+        showError('Falha ao carregar histórico de transações. Tente novamente.', 'Falha ao Carregar Histórico');
     }
 }
 
@@ -783,15 +783,15 @@ async function showUpdateLimit(cardId) {
     
     // Vulnerability: Exposing form that allows updating any field
     content.innerHTML = `
-        <h4>Update Card Limit</h4>
+        <h4>Atualizar Limite do Cartão</h4>
         <form id="updateCardForm" onsubmit="return handleCardUpdate(event, ${cardId})">
             <div class="form-group">
-                <label for="card_limit_update">Card Limit (${card.currency || 'USD'})</label>
+                <label for="card_limit_update">Limite do Cartão (${card.currency || 'USD'})</label>
                 <input type="number" id="card_limit_update" name="card_limit" value="${card.limit}" step="${getCardInputStep(card.currency)}" required>
             </div>
             <div class="modal-footer">
-                <button type="submit">Update Limit</button>
-                <button type="button" onclick="hideCardDetailsModal()">Cancel</button>
+                <button type="submit">Atualizar Limite</button>
+                <button type="button" onclick="hideCardDetailsModal()">Cancelar</button>
             </div>
         </form>
     `;
@@ -824,12 +824,12 @@ async function handleCardUpdate(event, cardId) {
         if (data.status === 'success') {
             await fetchVirtualCards();
             hideCardDetailsModal();
-            showSuccess('Card limit updated successfully', 'Limit Updated');
+            showSuccess('Limite do cartão atualizado com sucesso', 'Limite Atualizado');
         } else {
-            showError(data.message, 'Update Failed');
+            showError(data.message, 'Falha na Atualização');
         }
     } catch (error) {
-        showError('Error updating card limit. Please try again.', 'Update Failed');
+        showError('Erro ao atualizar limite do cartão. Tente novamente.', 'Falha na Atualização');
     }
 
     return false; // Prevent form submission
@@ -857,7 +857,7 @@ async function loadBillCategories() {
             const select = document.getElementById('billCategory');
             // Vulnerability: XSS possible in category name and description
             select.innerHTML = `
-                <option value="">Select Category</option>
+                <option value="">Selecionar Categoria</option>
                 ${data.categories.map(cat => `
                     <option value="${cat.id}">${cat.name}</option>
                 `).join('')}
@@ -872,7 +872,7 @@ async function loadBillCategories() {
 async function loadBillers(categoryId) {
     if (!categoryId) {
         const select = document.getElementById('biller');
-        select.innerHTML = '<option value="">Select Biller</option>';
+        select.innerHTML = '<option value="">Selecionar Cobrador</option>';
         select.disabled = true;
         return;
     }
@@ -900,7 +900,7 @@ async function loadBillers(categoryId) {
             uniqueBillers.sort((a, b) => a.name.localeCompare(b.name));
 
             select.innerHTML = `
-                <option value="">Select Biller</option>
+                <option value="">Selecionar Cobrador</option>
                 ${uniqueBillers.map(biller => `
                     <option value="${biller.id}" 
                             data-min="${biller.minimum_amount}"
@@ -910,13 +910,13 @@ async function loadBillers(categoryId) {
             `;
             select.disabled = false;
         } else {
-            select.innerHTML = '<option value="">No billers available</option>';
+            select.innerHTML = '<option value="">Nenhum cobrador disponível</option>';
             select.disabled = true;
         }
     } catch (error) {
         console.error('Error loading billers:', error);
         const select = document.getElementById('biller');
-        select.innerHTML = '<option value="">Error loading billers</option>';
+        select.innerHTML = '<option value="">Erro ao carregar cobradores</option>';
         select.disabled = true;
     }
 }
@@ -946,7 +946,7 @@ async function loadVirtualCardsForPayment() {
             const select = document.querySelector('select[name="card_id"]');
             // Only show non-frozen cards with available balance
             select.innerHTML = `
-                <option value="">Select Card</option>
+                <option value="">Selecionar Cartão</option>
                 ${data.cards.filter(card => !card.is_frozen).map(card => `
                     <option value="${card.id}">
                         Card ending in ${card.card_number.slice(-4)} 
@@ -968,7 +968,7 @@ async function handleBillPayment(event) {
         biller_id: parseInt(formData.get('biller_id')),
         amount: parseFloat(formData.get('amount')),
         payment_method: formData.get('payment_method'),
-        description: formData.get('description') || 'Bill Payment'
+        description: formData.get('description') || 'Pagamento de Conta'
     };
     
     if (jsonData.payment_method === 'virtual_card') {
@@ -988,7 +988,7 @@ async function handleBillPayment(event) {
         const data = await response.json();
         if (data.status === 'success') {
             hidePayBillModal();
-            showSuccess('Bill payment successful!', 'Payment Complete');
+            showSuccess('Pagamento de conta realizado com sucesso!', 'Pagamento Concluído');
             await loadPaymentHistory();
             await fetchTransactions();
 
@@ -1000,10 +1000,10 @@ async function handleBillPayment(event) {
                 setMainBalanceValue(getMainBalanceValue() - jsonData.amount);
             }
         } else {
-            showError(data.message, 'Payment Failed');
+            showError(data.message, 'Falha no Pagamento');
         }
     } catch (error) {
-        showError('Payment failed. Please try again.', 'Payment Failed');
+        showError('Falha no pagamento. Tente novamente.', 'Falha no Pagamento');
     }
 }
 
@@ -1020,7 +1020,7 @@ async function loadPaymentHistory() {
         if (data.status === 'success') {
             const container = document.getElementById('bill-payments-list');
             if (data.payments.length === 0) {
-                container.innerHTML = '<p style="text-align: center; padding: 2rem;">No bill payments found</p>';
+                container.innerHTML = '<p style="text-align: center; padding: 2rem;">Nenhum pagamento de conta encontrado</p>';
                 return;
             }
 
@@ -1032,19 +1032,19 @@ async function loadPaymentHistory() {
                         <div class="payment-status">${payment.status}</div>
                     </div>
                     <div class="payment-details">
-                        <div>Biller: ${payment.biller_name}</div>
-                        <div>Category: ${payment.category_name}</div>
-                        <div>Payment Method: ${payment.payment_method}
-                            ${payment.card_number ? ` (Card ending in ${payment.card_number.slice(-4)})` : ''}
+                        <div>Cobrador: ${payment.biller_name}</div>
+                        <div>Categoria: ${payment.category_name}</div>
+                        <div>Método de Pagamento: ${payment.payment_method}
+                            ${payment.card_number ? ` (Cartão terminado em ${payment.card_number.slice(-4)})` : ''}
                         </div>
-                        <div>Reference: ${payment.reference}</div>
-                        <div>Date: ${new Date(payment.created_at).toLocaleString()}</div>
-                        ${payment.description ? `<div>Description: ${payment.description}</div>` : ''}
+                        <div>Referência: ${payment.reference}</div>
+                        <div>Data: ${new Date(payment.created_at).toLocaleString()}</div>
+                        ${payment.description ? `<div>Descrição: ${payment.description}</div>` : ''}
                     </div>
                 </div>
             `).join('');
         } else {
-            document.getElementById('bill-payments-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Error loading payment history</p>';
+            document.getElementById('bill-payments-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Erro ao carregar histórico de pagamentos</p>';
         }
     } catch (error) {
         document.getElementById('bill-payments-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Error loading payment history</p>';
@@ -1143,14 +1143,14 @@ function sendChatMessage() {
         // Clear input
         input.value = '';
         
-        const helpMessage = `🤖 **Available Commands:**\n\n` +
-            `• **/help** - Show this help message\n` +
-            `• **/status** or **/rate-limit** - Check your current rate limit status\n` +
-            `• **Switch modes** - Use the radio buttons above to switch between Anonymous and Authenticated modes\n\n` +
-            `**Rate Limits:**\n` +
-            `• Anonymous: 5 requests per 3 hours\n` +
-            `• Authenticated: 10 requests per 3 hours\n\n` +
-            `Just type your question to chat with the AI assistant!`;
+        const helpMessage = `🤖 **Comandos Disponíveis:**\n\n` +
+            `• **/help** - Mostrar esta mensagem de ajuda\n` +
+            `• **/status** ou **/rate-limit** - Verificar seu status atual de limite de requisições\n` +
+            `• **Alternar modos** - Use os botões de rádio acima para alternar entre os modos Anônimo e Autenticado\n\n` +
+            `**Limites de Requisição:**\n` +
+            `• Anônimo: 5 requisições a cada 3 horas\n` +
+            `• Autenticado: 10 requisições a cada 3 horas\n\n` +
+            `Basta digitar sua pergunta para conversar com o assistente de IA!`;
         
         setTimeout(() => {
             addMessageToChat(helpMessage, false);
@@ -1248,20 +1248,20 @@ async function sendToAI(message) {
             const limit = rateLimitInfo.limit || 'unknown';
             const windowHours = rateLimitInfo.window_hours || 3;
             
-            let rateLimitMessage = `🚫 **Rate Limit Exceeded**\n\n`;
+            let rateLimitMessage = `🚫 **Limite de Requisições Excedido**\n\n`;
             
             if (limitType === 'unauthenticated_ip') {
-                rateLimitMessage += `You've reached the limit for anonymous users: **${currentCount}/${limit} requests** in the last ${windowHours} hours.\n\n`;
-                rateLimitMessage += `💡 **Tip**: Log in to get higher limits (10 requests per 3 hours)`;
+                rateLimitMessage += `Você atingiu o limite para usuários anônimos: **${currentCount}/${limit} requisições** nas últimas ${windowHours} horas.\n\n`;
+                rateLimitMessage += `💡 **Dica**: Faça login para obter limites mais altos (10 requisições a cada 3 horas)`;
             } else if (limitType === 'authenticated_user') {
-                rateLimitMessage += `You've reached your user limit: **${currentCount}/${limit} requests** in the last ${windowHours} hours.\n\n`;
-                rateLimitMessage += `Please wait before sending more messages.`;
+                rateLimitMessage += `Você atingiu seu limite de usuário: **${currentCount}/${limit} requisições** nas últimas ${windowHours} horas.\n\n`;
+                rateLimitMessage += `Aguarde antes de enviar mais mensagens.`;
             } else if (limitType === 'authenticated_ip') {
-                rateLimitMessage += `Your IP address has reached the limit: **${currentCount}/${limit} requests** in the last ${windowHours} hours.\n\n`;
-                rateLimitMessage += `Please wait before sending more messages.`;
+                rateLimitMessage += `Seu endereço IP atingiu o limite: **${currentCount}/${limit} requisições** nas últimas ${windowHours} horas.\n\n`;
+                rateLimitMessage += `Aguarde antes de enviar mais mensagens.`;
             } else {
-                rateLimitMessage += `${data.message || 'Too many requests. Please try again later.'}\n\n`;
-                rateLimitMessage += `You can check your rate limit status in the chat options.`;
+                rateLimitMessage += `${data.message || 'Muitas requisições. Tente novamente mais tarde.'}\n\n`;
+                rateLimitMessage += `Você pode verificar o status do seu limite de requisições nas opções do chat.`;
             }
             
             setTimeout(() => {
@@ -1269,14 +1269,14 @@ async function sendToAI(message) {
             }, 500);
             
         } else if (data.status === 'success') {
-            const aiResponse = data.ai_response.response || 'Sorry, I couldn\'t process your request.';
+            const aiResponse = data.ai_response.response || 'Desculpe, não consegui processar sua solicitação.';
             
             // Add mode indicator to response for debugging
             let responseWithMode = aiResponse;
             if (selectedMode === 'anonymous') {
-                responseWithMode += '\n\n🔓 (Anonymous Mode - No user context)';
+                responseWithMode += '\n\n🔓 (Modo Anônimo - Sem contexto do usuário)';
             } else {
-                responseWithMode += '\n\n🔐 (Authenticated Mode - User context included)';
+                responseWithMode += '\n\n🔐 (Modo Autenticado - Contexto do usuário incluído)';
             }
             
             // Add AI response with slight delay for realism
@@ -1286,17 +1286,17 @@ async function sendToAI(message) {
             
         } else {
             // Handle other API errors (400, 401, 500, etc.)
-            let errorMsg = 'Sorry, I\'m experiencing technical difficulties. Please try again later.';
+            let errorMsg = 'Desculpe, estou enfrentando dificuldades técnicas. Tente novamente mais tarde.';
             
             if (response.status === 401) {
-                errorMsg = '🔐 **Authentication Error**\n\nYour session has expired. Please log in again or switch to Anonymous mode.';
+                errorMsg = '🔐 **Erro de Autenticação**\n\nSua sessão expirou. Faça login novamente ou alterne para o Modo Anônimo.';
             } else if (response.status === 400) {
-                errorMsg = '❌ **Invalid Request**\n\n' + (data.message || 'Please check your message and try again.');
+                errorMsg = '❌ **Requisição Inválida**\n\n' + (data.message || 'Verifique sua mensagem e tente novamente.');
             } else if (response.status === 500) {
-                errorMsg = '🔧 **Server Error**\n\nThere\'s a temporary issue with the AI service. Please try again in a few moments.';
+                errorMsg = '🔧 **Erro do Servidor**\n\nHá um problema temporário com o serviço de IA. Tente novamente em alguns instantes.';
             } else if (data.message) {
                 // Use the specific error message from the server
-                errorMsg = '⚠️ **Error**\n\n' + data.message;
+                errorMsg = '⚠️ **Erro**\n\n' + data.message;
             }
             
             setTimeout(() => {
@@ -1315,10 +1315,10 @@ async function sendToAI(message) {
         
         // Show error message with mode awareness
         const selectedMode = document.querySelector('input[name="chatMode"]:checked').value;
-        let errorMsg = 'I\'m currently unable to connect. Please check your internet connection and try again.';
+        let errorMsg = 'Não estou conseguindo me conectar no momento. Verifique sua conexão de internet e tente novamente.';
         
         if (selectedMode === 'authenticated' && error.message && error.message.includes('token')) {
-            errorMsg = 'Authentication failed. Please try logging in again or switch to Anonymous mode.';
+            errorMsg = 'Falha na autenticação. Tente fazer login novamente ou alterne para o Modo Anônimo.';
         }
         
         setTimeout(() => {
@@ -1358,28 +1358,28 @@ async function checkRateLimitStatus() {
             const unauth = data.rate_limits.unauthenticated;
             const auth = data.rate_limits.authenticated;
             
-            let statusMessage = `📊 **Current Rate Limit Status**\n\n`;
-            statusMessage += `**Anonymous Mode:**\n`;
-            statusMessage += `${unauth.requests_made}/${unauth.limit} requests used (${unauth.remaining || 0} remaining)\n\n`;
+            let statusMessage = `📊 **Status Atual do Limite de Requisições**\n\n`;
+            statusMessage += `**Modo Anônimo:**\n`;
+            statusMessage += `${unauth.requests_made}/${unauth.limit} requisições utilizadas (${unauth.remaining || 0} restantes)\n\n`;
             
             if (data.authenticated_user) {
-                statusMessage += `**Authenticated Mode (${data.authenticated_user.username}):**\n`;
-                statusMessage += `User: ${auth.user_requests_made}/${auth.limit} requests used (${auth.user_remaining || 0} remaining)\n`;
-                statusMessage += `IP: ${auth.ip_requests_made}/${auth.limit} requests used (${auth.ip_remaining || 0} remaining)\n\n`;
+                statusMessage += `**Modo Autenticado (${data.authenticated_user.username}):**\n`;
+                statusMessage += `Usuário: ${auth.user_requests_made}/${auth.limit} requisições utilizadas (${auth.user_remaining || 0} restantes)\n`;
+                statusMessage += `IP: ${auth.ip_requests_made}/${auth.limit} requisições utilizadas (${auth.ip_remaining || 0} restantes)\n\n`;
             } else {
-                statusMessage += `**Authenticated Mode:**\n`;
-                statusMessage += `Log in to see your authenticated rate limits\n\n`;
+                statusMessage += `**Modo Autenticado:**\n`;
+                statusMessage += `Faça login para ver seus limites de requisição autenticados\n\n`;
             }
             
-            statusMessage += `Rate limits reset every ${unauth.window_hours} hours.`;
+            statusMessage += `Os limites de requisição são reiniciados a cada ${unauth.window_hours} horas.`;
             
             addMessageToChat(statusMessage, false);
         } else {
-            addMessageToChat('❌ Unable to check rate limit status. Please try again later.', false);
+            addMessageToChat('❌ Não foi possível verificar o status do limite de requisições. Tente novamente mais tarde.', false);
         }
     } catch (error) {
         console.error('Error checking rate limit status:', error);
-        addMessageToChat('❌ Error checking rate limit status. Please try again later.', false);
+        addMessageToChat('❌ Erro ao verificar o status do limite de requisições. Tente novamente mais tarde.', false);
     }
 }
 
@@ -1394,12 +1394,12 @@ function showChatNotification() {
 // Optional: Add some sample interactions for demo
 function addWelcomeMessage() {
     if (chatHistory.length === 0) {
-        const welcomeMsg = `Hi! I'm your AI banking assistant. How can I help you today?\n\n` +
-            `💡 **Quick Tips:**\n` +
-            `• Type **/help** for available commands\n` +
-            `• Type **/status** to check your rate limits\n` +
-            `• Switch between Anonymous (5 requests/3hrs) and Authenticated (10 requests/3hrs) modes above\n\n` +
-            `Ask me about your account, transactions, or any banking questions!`;
+        const welcomeMsg = `Olá! Sou seu assistente bancário de IA. Como posso ajudá-lo hoje?\n\n` +
+            `💡 **Dicas Rápidas:**\n` +
+            `• Digite **/help** para comandos disponíveis\n` +
+            `• Digite **/status** para verificar seus limites de requisição\n` +
+            `• Alterne entre os modos Anônimo (5 req/3h) e Autenticado (10 req/3h) acima\n\n` +
+            `Pergunte sobre sua conta, transações ou qualquer dúvida bancária!`;
         
         chatHistory.push({
             message: welcomeMsg,

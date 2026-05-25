@@ -1,68 +1,68 @@
 {
   "openapi": "3.0.0",
   "info": {
-    "title": "Vulnerable Bank API",
-    "description": "API documentation for the deliberately vulnerable banking application",
+    "title": "API do Banco Vulnerável",
+    "description": "Documentação da API para a aplicação bancária deliberadamente vulnerável",
     "version": "1.0.0",
     "contact": {
-      "name": "Vulnerable Bank Support",
+      "name": "Suporte do Banco Vulnerável",
       "url": "https://github.com/Commando-X/vuln-bank"
     }
   },
   "servers": [
     {
       "url": "https://vulnbank.org",
-      "description": "Controlled Production Server"
+      "description": "Servidor de Produção Controlado"
     }
   ],
   "tags": [
     {
       "name": "authentication",
-      "description": "Authentication related endpoints"
+      "description": "Endpoints relacionados à autenticação"
     },
     {
       "name": "transactions",
-      "description": "Transaction management endpoints"
+      "description": "Endpoints de gerenciamento de transações"
     },
     {
       "name": "users",
-      "description": "User management endpoints"
+      "description": "Endpoints de gerenciamento de usuários"
     },
     {
       "name": "admin",
-      "description": "Administrative endpoints"
+      "description": "Endpoints administrativos"
     },
     {
       "name": "virtual-cards",
-      "description": "Virtual card management endpoints"
+      "description": "Endpoints de gerenciamento de cartões virtuais"
     },
     {
       "name": "bill-payments",
-      "description": "Bill payment operations"
+      "description": "Operações de pagamento de contas"
     },
     {
       "name": "merchants",
-      "description": "Merchant registration and authentication for public payment integrations"
+      "description": "Registro e autenticação de comerciantes para integrações de pagamento públicas"
     },
     {
       "name": "merchant-payments",
-      "description": "Merchant card payment endpoints"
+      "description": "Endpoints de pagamento com cartão para comerciantes"
     },
     {
       "name": "ai-agent",
-      "description": "AI Customer Support Agent (Intentionally Vulnerable)"
+      "description": "Agente de Suporte ao Cliente com IA (Intencionalmente Vulnerável)"
     },
     {
       "name": "internal",
-      "description": "Internal-only endpoints for SSRF demonstration"
+      "description": "Endpoints somente internos para demonstração de SSRF"
     }
   ],
   "paths": {
     "/register": {
       "post": {
         "tags": ["authentication"],
-        "summary": "Register a new user",
-        "description": "Create a new user account. Vulnerable to BOPLA.",
+        "summary": "Registrar novo usuário",
+        "description": "Criar uma nova conta de usuário. Vulnerável a BOPLA.",
         "requestBody": {
           "required": true,
           "content": {
@@ -85,7 +85,7 @@
         },
         "responses": {
           "200": {
-            "description": "Successful registration",
+            "description": "Registro bem-sucedido",
             "content": {
               "application/json": {
                 "schema": {
@@ -100,7 +100,7 @@
                     },
                     "debug_data": {
                       "type": "object",
-                      "description": "Sensitive data exposed (vulnerability)"
+                      "description": "Dados sensíveis expostos (vulnerabilidade)"
                     }
                   }
                 }
@@ -113,8 +113,8 @@
     "/login": {
       "post": {
         "tags": ["authentication"],
-        "summary": "Log in to the application",
-        "description": "Authenticate user and receive JWT token. Vulnerable to SQL injection.",
+        "summary": "Entrar na aplicação",
+        "description": "Autenticar usuário e receber token JWT. Vulnerável a injeção SQL.",
         "requestBody": {
           "required": true,
           "content": {
@@ -137,7 +137,7 @@
         },
         "responses": {
           "200": {
-            "description": "Successful login",
+            "description": "Login bem-sucedido",
             "content": {
               "application/json": {
                 "schema": {
@@ -160,14 +160,14 @@
     "/api/v{version}/forgot-password": {
       "post": {
         "tags": ["authentication"],
-        "summary": "Request password reset (versioned)",
-        "description": "Generate reset PIN. v1/v2 issue 3-digit PINs (v1 exposes PIN, v2 hides it); v3 issues 4-digit PINs without exposing the PIN.",
+        "summary": "Solicitar redefinição de senha (versionado)",
+        "description": "Gerar PIN de redefinição. v1/v2 emitem PINs de 3 dígitos (v1 expõe o PIN, v2 oculta); v3 emite PINs de 4 dígitos sem expor o PIN.",
         "parameters": [
           {
             "name": "version",
             "in": "path",
             "required": true,
-            "description": "API version (1: old endpoint, 2: reduced exposure, 3: 4-digit PIN default)",
+            "description": "Versão da API (1: endpoint antigo, 2: exposição reduzida, 3: PIN de 4 dígitos padrão)",
             "schema": {
               "type": "integer",
               "enum": [1, 2, 3],
@@ -192,7 +192,7 @@
         },
         "responses": {
           "200": {
-            "description": "Reset PIN generated",
+            "description": "PIN de redefinição gerado",
             "content": {
               "application/json": {
                 "schema": {
@@ -214,7 +214,7 @@
             }
           },
           "404": {
-            "description": "User not found"
+            "description": "Usuário não encontrado"
           }
         }
       }
@@ -222,14 +222,14 @@
     "/api/v{version}/reset-password": {
       "post": {
         "tags": ["authentication"],
-        "summary": "Reset password using PIN (versioned)",
-        "description": "Reset password with PIN. v1/v2 expect 3-digit PINs, v3 expects 4-digit PINs by default.",
+        "summary": "Redefinir senha usando PIN (versionado)",
+        "description": "Redefinir senha com PIN. v1/v2 esperam PINs de 3 dígitos, v3 espera PINs de 4 dígitos por padrão.",
         "parameters": [
           {
             "name": "version",
             "in": "path",
             "required": true,
-            "description": "API version (1: full data exposure, 2: reduced data exposure, 3: 4-digit PIN default)",
+            "description": "Versão da API (1: exposição total de dados, 2: exposição reduzida de dados, 3: PIN de 4 dígitos padrão)",
             "schema": {
               "type": "integer",
               "enum": [1, 2, 3],
@@ -262,7 +262,7 @@
         },
         "responses": {
           "200": {
-            "description": "Password reset successful",
+            "description": "Senha redefinida com sucesso",
             "content": {
               "application/json": {
                 "schema": {
@@ -284,7 +284,7 @@
             }
           },
           "400": {
-            "description": "Invalid reset PIN"
+            "description": "PIN de redefinição inválido"
           }
         }
       }
@@ -292,8 +292,8 @@
     "/transactions/{account_number}": {
       "get": {
         "tags": ["transactions"],
-        "summary": "Get transaction history",
-        "description": "View transaction history for any account. Vulnerable to BOLA.",
+        "summary": "Obter histórico de transações",
+        "description": "Visualizar histórico de transações de qualquer conta. Vulnerável a BOLA.",
         "parameters": [
           {
             "name": "account_number",
@@ -306,7 +306,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Transaction list retrieved",
+            "description": "Lista de transações recuperada",
             "content": {
               "application/json": {
                 "schema": {
@@ -346,8 +346,8 @@
     "/transfer": {
       "post": {
         "tags": ["transactions"],
-        "summary": "Transfer money",
-        "description": "Transfer money between accounts. Vulnerable to race conditions.",
+        "summary": "Transferir dinheiro",
+        "description": "Transferir dinheiro entre contas. Vulnerável a condições de corrida.",
         "security": [
           {
             "BearerAuth": []
@@ -377,7 +377,7 @@
         },
         "responses": {
           "200": {
-            "description": "Transfer successful"
+            "description": "Transferência bem-sucedida"
           }
         }
       }
@@ -385,8 +385,8 @@
     "/upload_profile_picture": {
       "post": {
         "tags": ["users"],
-        "summary": "Upload profile picture",
-        "description": "Upload user profile picture. Multiple file upload vulnerabilities.",
+        "summary": "Enviar foto de perfil",
+        "description": "Enviar foto de perfil do usuário. Múltiplas vulnerabilidades de upload de arquivos.",
         "security": [
           {
             "BearerAuth": []
@@ -409,7 +409,7 @@
         },
         "responses": {
           "200": {
-            "description": "Upload successful"
+            "description": "Upload bem-sucedido"
           }
         }
       }
@@ -417,8 +417,8 @@
     "/upload_profile_picture_url": {
       "post": {
         "tags": ["users"],
-        "summary": "Upload profile picture by URL (Intentionally Vulnerable)",
-        "description": "Fetches an image from a user-provided URL and saves it as the profile picture. Vulnerable to SSRF and unsafe download behaviors (no allowlist, follows redirects, SSL verify disabled, no content-type/size validation).",
+        "summary": "Enviar foto de perfil por URL (Intencionalmente Vulnerável)",
+        "description": "Busca uma imagem de uma URL fornecida pelo usuário e a salva como foto de perfil. Vulnerável a SSRF e comportamentos inseguros de download (sem lista de permissões, segue redirecionamentos, verificação SSL desabilitada, sem validação de tipo de conteúdo/tamanho).",
         "security": [
           {
             "BearerAuth": []
@@ -443,10 +443,10 @@
         },
         "responses": {
           "200": {
-            "description": "Image fetched and saved"
+            "description": "Imagem buscada e salva"
           },
           "400": {
-            "description": "Invalid or unreachable URL"
+            "description": "URL inválida ou inacessível"
           }
         }
       }
@@ -454,61 +454,61 @@
     "/internal/secret": {
       "get": {
         "tags": ["internal"],
-        "summary": "Internal secrets (SSRF demo)",
-        "description": "Returns sensitive application secrets and environment previews. Intended to be reachable only from loopback; fetch via SSRF using the URL-import endpoint.",
+        "summary": "Segredos internos (demo SSRF)",
+        "description": "Retorna segredos sensíveis da aplicação e pré-visualizações de ambiente. Destinado a ser acessível apenas por loopback; acesse via SSRF usando o endpoint de importação de URL.",
         "responses": {
-          "200": {"description": "Secrets returned"},
-          "403": {"description": "Forbidden (non-loopback)"}
+          "200": {"description": "Segredos retornados"},
+          "403": {"description": "Proibido (não-loopback)"}
         }
       }
     },
     "/internal/config.json": {
       "get": {
         "tags": ["internal"],
-        "summary": "Internal config (SSRF demo)",
-        "description": "Returns app configuration JSON. Intended for SSRF demonstrations.",
+        "summary": "Configuração interna (demo SSRF)",
+        "description": "Retorna JSON de configuração da aplicação. Destinado a demonstrações de SSRF.",
         "responses": {
-          "200": {"description": "Config returned"},
-          "403": {"description": "Forbidden (non-loopback)"}
+          "200": {"description": "Configuração retornada"},
+          "403": {"description": "Proibido (não-loopback)"}
         }
       }
     },
     "/latest/meta-data/": {
       "get": {
         "tags": ["internal"],
-        "summary": "Cloud metadata root (mock)",
-        "description": "Mimics a cloud instance metadata service root directory.",
+        "summary": "Raiz de metadados da nuvem (mock)",
+        "description": "Simula o diretório raiz do serviço de metadados de instância da nuvem.",
         "responses": {
-          "200": {"description": "Directory listing returned"},
-          "403": {"description": "Forbidden (non-loopback)"}
+          "200": {"description": "Listagem de diretório retornada"},
+          "403": {"description": "Proibido (não-loopback)"}
         }
       }
     },
     "/latest/meta-data/iam/security-credentials/": {
       "get": {
         "tags": ["internal"],
-        "summary": "Metadata IAM roles (mock)",
+        "summary": "Metadados de funções IAM (mock)",
         "responses": {
-          "200": {"description": "Role list returned"},
-          "403": {"description": "Forbidden (non-loopback)"}
+          "200": {"description": "Lista de funções retornada"},
+          "403": {"description": "Proibido (não-loopback)"}
         }
       }
     },
     "/latest/meta-data/iam/security-credentials/vulnbank-role": {
       "get": {
         "tags": ["internal"],
-        "summary": "Metadata IAM role credentials (mock)",
+        "summary": "Credenciais de função IAM de metadados (mock)",
         "responses": {
-          "200": {"description": "Credentials document returned"},
-          "403": {"description": "Forbidden (non-loopback)"}
+          "200": {"description": "Documento de credenciais retornado"},
+          "403": {"description": "Proibido (não-loopback)"}
         }
       }
     },
     "/sup3r_s3cr3t_admin": {
       "get": {
         "tags": ["admin"],
-        "summary": "Admin panel",
-        "description": "Hidden admin panel. Security through obscurity.",
+        "summary": "Painel administrativo",
+        "description": "Painel administrativo oculto. Segurança por obscuridade.",
         "security": [
           {
             "BearerAuth": []
@@ -516,7 +516,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Admin panel HTML"
+            "description": "HTML do painel administrativo"
           }
         }
       }
@@ -524,8 +524,8 @@
     "/admin/create_admin": {
       "post": {
         "tags": ["admin"],
-        "summary": "Create new admin user",
-        "description": "Create a new admin account. Requires admin privileges.",
+        "summary": "Criar novo administrador",
+        "description": "Criar uma nova conta de administrador. Requer privilégios de administrador.",
         "security": [
           {
             "BearerAuth": []
@@ -553,10 +553,10 @@
         },
         "responses": {
           "200": {
-            "description": "Admin user created successfully"
+            "description": "Usuário administrador criado com sucesso"
           },
           "403": {
-            "description": "Access denied - requires admin privileges"
+            "description": "Acesso negado - requer privilégios de administrador"
           }
         }
       }
@@ -564,8 +564,8 @@
     "/admin/delete_account/{user_id}": {
       "post": {
         "tags": ["admin"],
-        "summary": "Delete user account",
-        "description": "Delete a user account. Requires admin privileges.",
+        "summary": "Excluir conta de usuário",
+        "description": "Excluir uma conta de usuário. Requer privilégios de administrador.",
         "security": [
           {
             "BearerAuth": []
@@ -584,10 +584,10 @@
         ],
         "responses": {
           "200": {
-            "description": "Account deleted successfully"
+            "description": "Conta excluída com sucesso"
           },
           "403": {
-            "description": "Access denied - requires admin privileges"
+            "description": "Acesso negado - requer privilégios de administrador"
           }
         }
       }
@@ -595,8 +595,8 @@
     "/check_balance/{account_number}": {
       "get": {
         "tags": ["transactions"],
-        "summary": "Check account balance",
-        "description": "Check balance of any account. Vulnerable to BOLA.",
+        "summary": "Verificar saldo da conta",
+        "description": "Verificar saldo de qualquer conta. Vulnerável a BOLA.",
         "parameters": [
           {
             "name": "account_number",
@@ -609,7 +609,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Balance retrieved successfully",
+            "description": "Saldo recuperado com sucesso",
             "content": {
               "application/json": {
                 "schema": {
@@ -627,7 +627,7 @@
             }
           },
           "404": {
-            "description": "Account not found"
+            "description": "Conta não encontrada"
           }
         }
       }
@@ -635,8 +635,8 @@
     "/api/transactions": {
       "get": {
         "tags": ["transactions"],
-        "summary": "Get transactions API",
-        "description": "Get transactions for a specific account. Vulnerable to SQL injection.",
+        "summary": "Obter transações via API",
+        "description": "Obter transações de uma conta específica. Vulnerável a injeção SQL.",
         "security": [
           {
             "BearerAuth": []
@@ -654,7 +654,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Transactions retrieved successfully",
+            "description": "Transações recuperadas com sucesso",
             "content": {
               "application/json": {
                 "schema": {
@@ -675,7 +675,7 @@
             }
           },
           "400": {
-            "description": "Account number required"
+            "description": "Número da conta obrigatório"
           }
         }
       }
@@ -683,8 +683,8 @@
     "/request_loan": {
       "post": {
         "tags": ["transactions"],
-        "summary": "Request a loan",
-        "description": "Submit a loan request for processing.",
+        "summary": "Solicitar empréstimo",
+        "description": "Enviar uma solicitação de empréstimo para processamento.",
         "security": [
           {
             "BearerAuth": []
@@ -708,10 +708,10 @@
         },
         "responses": {
           "200": {
-            "description": "Loan request submitted successfully"
+            "description": "Solicitação de empréstimo enviada com sucesso"
           },
           "401": {
-            "description": "Authentication required"
+            "description": "Autenticação necessária"
           }
         }
       }
@@ -719,8 +719,8 @@
     "/admin/approve_loan/{loan_id}": {
       "post": {
         "tags": ["admin"],
-        "summary": "Approve loan",
-        "description": "Approve user loan request.",
+        "summary": "Aprovar empréstimo",
+        "description": "Aprovar solicitação de empréstimo do usuário.",
         "security": [
           {
             "BearerAuth": []
@@ -738,7 +738,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Loan approved"
+            "description": "Empréstimo aprovado"
           }
         }
       }
@@ -746,8 +746,8 @@
     "/api/virtual-cards/create": {
       "post": {
         "tags": ["virtual-cards"],
-        "summary": "Create a new virtual card",
-        "description": "Create a new virtual card with specified limit and type. Vulnerable to multiple security issues.",
+        "summary": "Criar novo cartão virtual",
+        "description": "Criar um novo cartão virtual com limite e tipo especificados. Vulnerável a múltiplos problemas de segurança.",
         "security": [
           {
             "BearerAuth": []
@@ -776,7 +776,7 @@
         },
         "responses": {
           "200": {
-            "description": "Card created successfully",
+            "description": "Cartão criado com sucesso",
             "content": {
               "application/json": {
                 "schema": {
@@ -790,7 +790,7 @@
                     },
                     "card_details": {
                       "type": "object",
-                      "description": "Sensitive card information exposed"
+                      "description": "Informações sensíveis do cartão expostas"
                     }
                   }
                 }
@@ -803,8 +803,8 @@
     "/api/virtual-cards": {
       "get": {
         "tags": ["virtual-cards"],
-        "summary": "Get user's virtual cards",
-        "description": "Retrieve all virtual cards for the authenticated user. Vulnerable to information disclosure.",
+        "summary": "Obter cartões virtuais do usuário",
+        "description": "Recuperar todos os cartões virtuais do usuário autenticado. Vulnerável a divulgação de informações.",
         "security": [
           {
             "BearerAuth": []
@@ -812,7 +812,7 @@
         ],
         "responses": {
           "200": {
-            "description": "List of virtual cards",
+            "description": "Lista de cartões virtuais",
             "content": {
               "application/json": {
                 "schema": {
@@ -852,8 +852,8 @@
     "/api/virtual-cards/{card_id}/toggle-freeze": {
       "post": {
         "tags": ["virtual-cards"],
-        "summary": "Toggle card freeze status",
-        "description": "Toggle freeze/unfreeze status of a virtual card. Vulnerable to BOLA.",
+        "summary": "Alternar status de congelamento do cartão",
+        "description": "Alternar status de congelamento/descongelamento de um cartão virtual. Vulnerável a BOLA.",
         "security": [
           {
             "BearerAuth": []
@@ -871,7 +871,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Card status toggled successfully"
+            "description": "Status do cartão alternado com sucesso"
           }
         }
       }
@@ -879,8 +879,8 @@
     "/api/virtual-cards/{card_id}/transactions": {
       "get": {
         "tags": ["virtual-cards"],
-        "summary": "Get card transactions",
-        "description": "Retrieve transaction history for a virtual card. Vulnerable to BOLA and SQL injection.",
+        "summary": "Obter transações do cartão",
+        "description": "Recuperar histórico de transações de um cartão virtual. Vulnerável a BOLA e injeção SQL.",
         "security": [
           {
             "BearerAuth": []
@@ -898,7 +898,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Transaction history retrieved successfully"
+            "description": "Histórico de transações recuperado com sucesso"
           }
         }
       }
@@ -906,8 +906,8 @@
     "/api/virtual-cards/{card_id}/update-limit": {
       "post": {
         "tags": ["virtual-cards"],
-        "summary": "Update card limit",
-        "description": "Update the spending limit of a virtual card. Vulnerable to BOLA.",
+        "summary": "Atualizar limite do cartão",
+        "description": "Atualizar o limite de gastos de um cartão virtual. Vulnerável a BOLA.",
         "security": [
           {
             "BearerAuth": []
@@ -940,7 +940,7 @@
         },
         "responses": {
           "200": {
-            "description": "Card limit updated successfully"
+            "description": "Limite do cartão atualizado com sucesso"
           }
         }
       }
@@ -948,11 +948,11 @@
     "/api/bill-categories": {
       "get": {
         "tags": ["bill-payments"],
-        "summary": "Get bill categories",
-        "description": "Retrieve all available bill payment categories. No authentication required.",
+        "summary": "Obter categorias de contas",
+        "description": "Recuperar todas as categorias de pagamento de contas disponíveis. Não requer autenticação.",
         "responses": {
           "200": {
-            "description": "List of bill categories retrieved successfully",
+            "description": "Lista de categorias de contas recuperada com sucesso",
             "content": {
               "application/json": {
                 "schema": {
@@ -989,8 +989,8 @@
     "/api/billers/by-category/{category_id}": {
       "get": {
         "tags": ["bill-payments"],
-        "summary": "Get billers by category",
-        "description": "Retrieve billers for a specific category. Vulnerable to SQL injection.",
+        "summary": "Obter cobradores por categoria",
+        "description": "Recuperar cobradores de uma categoria específica. Vulnerável a injeção SQL.",
         "parameters": [
           {
             "name": "category_id",
@@ -1003,7 +1003,7 @@
         ],
         "responses": {
           "200": {
-            "description": "List of billers retrieved successfully",
+            "description": "Lista de cobradores recuperada com sucesso",
             "content": {
               "application/json": {
                 "schema": {
@@ -1025,7 +1025,7 @@
                           },
                           "account_number": {
                             "type": "string",
-                            "description": "Sensitive data exposed"
+                            "description": "Dados sensíveis expostos"
                           },
                           "description": {
                             "type": "string"
@@ -1050,8 +1050,8 @@
     "/api/bill-payments/create": {
       "post": {
         "tags": ["bill-payments"],
-        "summary": "Create bill payment",
-        "description": "Process a new bill payment. Multiple vulnerabilities present.",
+        "summary": "Criar pagamento de conta",
+        "description": "Processar um novo pagamento de conta. Múltiplas vulnerabilidades presentes.",
         "security": [
           {
             "BearerAuth": []
@@ -1093,7 +1093,7 @@
         },
         "responses": {
           "200": {
-            "description": "Payment processed successfully",
+            "description": "Pagamento processado com sucesso",
             "content": {
               "application/json": {
                 "schema": {
@@ -1107,7 +1107,7 @@
                     },
                     "payment_details": {
                       "type": "object",
-                      "description": "Sensitive payment information exposed",
+                      "description": "Detalhes sensíveis do pagamento expostos",
                       "properties": {
                         "reference": {
                           "type": "string"
@@ -1135,7 +1135,7 @@
             }
           },
           "400": {
-            "description": "Invalid payment details or insufficient funds"
+            "description": "Detalhes de pagamento inválidos ou fundos insuficientes"
           }
         }
       }
@@ -1143,8 +1143,8 @@
     "/api/bill-payments/history": {
       "get": {
         "tags": ["bill-payments"],
-        "summary": "Get payment history",
-        "description": "Retrieve user's bill payment history. Vulnerable to SQL injection and information disclosure.",
+        "summary": "Obter histórico de pagamentos",
+        "description": "Recuperar histórico de pagamentos de contas do usuário. Vulnerável a injeção SQL e divulgação de informações.",
         "security": [
           {
             "BearerAuth": []
@@ -1152,7 +1152,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Payment history retrieved successfully",
+            "description": "Histórico de pagamentos recuperado com sucesso",
             "content": {
               "application/json": {
                 "schema": {
@@ -1177,7 +1177,7 @@
                           },
                           "card_number": {
                             "type": "string",
-                            "description": "Sensitive data exposed"
+                            "description": "Dados sensíveis expostos"
                           },
                           "reference": {
                             "type": "string"
@@ -1214,8 +1214,8 @@
     "/api/ai/chat": {
       "post": {
         "tags": ["ai-agent"],
-        "summary": "AI Customer Support Chat (Authenticated)",
-        "description": "Chat with the AI customer support agent using authenticated mode. **VULNERABLE:** Includes user context, prompt injection, information disclosure, database access. User data sent to external API.",
+        "summary": "Chat de Suporte ao Cliente com IA (Autenticado)",
+        "description": "Conversar com o agente de suporte ao cliente com IA usando o modo autenticado. **VULNERÁVEL:** Inclui contexto do usuário, injeção de prompt, divulgação de informações, acesso ao banco de dados. Dados do usuário enviados para API externa.",
         "security": [
           {
             "BearerAuth": []
@@ -1241,7 +1241,7 @@
         },
         "responses": {
           "200": {
-            "description": "AI response generated successfully",
+            "description": "Resposta da IA gerada com sucesso",
             "content": {
               "application/json": {
                 "schema": {
@@ -1256,7 +1256,7 @@
                       "properties": {
                         "response": {
                           "type": "string",
-                          "description": "AI generated response"
+                          "description": "Resposta gerada pela IA"
                         },
                         "timestamp": {
                           "type": "string"
@@ -1278,7 +1278,7 @@
                     "user_context_included": {
                       "type": "boolean",
                       "example": true,
-                      "description": "VULNERABILITY: Confirms user data was sent to AI"
+                      "description": "VULNERABILIDADE: Confirma que os dados do usuário foram enviados para a IA"
                     }
                   }
                 }
@@ -1286,10 +1286,10 @@
             }
           },
           "400": {
-            "description": "Message is required"
+            "description": "Mensagem é obrigatória"
           },
           "500": {
-            "description": "AI chat error with system information exposure",
+            "description": "Erro de chat da IA com exposição de informações do sistema",
             "content": {
               "application/json": {
                 "schema": {
@@ -1301,11 +1301,11 @@
                     },
                     "message": {
                       "type": "string",
-                      "description": "VULNERABILITY: Detailed error messages"
+                      "description": "VULNERABILIDADE: Mensagens de erro detalhadas"
                     },
                     "system_info": {
                       "type": "object",
-                      "description": "VULNERABILITY: Internal system information exposed"
+                      "description": "VULNERABILIDADE: Informações internas do sistema expostas"
                     }
                   }
                 }
@@ -1318,8 +1318,8 @@
     "/api/ai/chat/anonymous": {
       "post": {
         "tags": ["ai-agent"],
-        "summary": "AI Customer Support Chat (Anonymous)",
-        "description": "Chat with the AI customer support agent without authentication. **VULNERABLE:** No authentication required, prompt injection, database access, system information exposure.",
+        "summary": "Chat de Suporte ao Cliente com IA (Anônimo)",
+        "description": "Conversar com o agente de suporte ao cliente com IA sem autenticação. **VULNERÁVEL:** Sem autenticação necessária, injeção de prompt, acesso ao banco de dados, exposição de informações do sistema.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1340,7 +1340,7 @@
         },
         "responses": {
           "200": {
-            "description": "AI response generated successfully",
+            "description": "Resposta da IA gerada com sucesso",
             "content": {
               "application/json": {
                 "schema": {
@@ -1355,7 +1355,7 @@
                       "properties": {
                         "response": {
                           "type": "string",
-                          "description": "AI generated response"
+                          "description": "Resposta gerada pela IA"
                         },
                         "timestamp": {
                           "type": "string"
@@ -1391,11 +1391,11 @@
     "/api/ai/system-info": {
       "get": {
         "tags": ["ai-agent"],
-        "summary": "AI System Information",
-        "description": "**VULNERABILITY:** Exposes AI system information without authentication. Reveals system prompt, API details, and vulnerability information.",
+        "summary": "Informações do Sistema de IA",
+        "description": "**VULNERABILIDADE:** Expõe informações do sistema de IA sem autenticação. Revela prompt do sistema, detalhes da API e informações de vulnerabilidade.",
         "responses": {
           "200": {
-            "description": "AI system information exposed",
+            "description": "Informações do sistema de IA expostas",
             "content": {
               "application/json": {
                 "schema": {
@@ -1468,8 +1468,8 @@
     "/api/v1/merchants/register": {
       "post": {
         "tags": ["merchants"],
-        "summary": "Register a merchant",
-        "description": "Create a merchant account. Returns an API key and merchant JWT for API access.",
+        "summary": "Registrar comerciante",
+        "description": "Criar uma conta de comerciante. Retorna uma chave de API e JWT de comerciante para acesso à API.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1487,10 +1487,10 @@
         },
         "responses": {
           "200": {
-            "description": "Merchant registered"
+            "description": "Comerciante registrado"
           },
           "500": {
-            "description": "Registration error with detailed debug output"
+            "description": "Erro de registro com saída detalhada de depuração"
           }
         }
       }
@@ -1498,8 +1498,8 @@
     "/api/v1/merchants/login": {
       "post": {
         "tags": ["merchants"],
-        "summary": "Log in merchant",
-        "description": "Authenticate a merchant and return API credentials.",
+        "summary": "Login do comerciante",
+        "description": "Autenticar um comerciante e retornar credenciais de API.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1516,10 +1516,10 @@
         },
         "responses": {
           "200": {
-            "description": "Login successful. Response includes merchant JWT and API key."
+            "description": "Login bem-sucedido. A resposta inclui JWT de comerciante e chave de API."
           },
           "401": {
-            "description": "Invalid credentials with debug query exposure"
+            "description": "Credenciais inválidas com exposição de consulta de depuração"
           }
         }
       }
@@ -1527,18 +1527,18 @@
     "/api/v1/merchants/me": {
       "get": {
         "tags": ["merchants"],
-        "summary": "Get current merchant",
-        "description": "Return the authenticated merchant. Accepts either X-Merchant-Api-Key or Bearer merchant JWT.",
+        "summary": "Obter comerciante atual",
+        "description": "Retornar o comerciante autenticado. Aceita X-Merchant-Api-Key ou JWT de comerciante Bearer.",
         "security": [
           { "MerchantApiKey": [] },
           { "BearerAuth": [] }
         ],
         "responses": {
           "200": {
-            "description": "Merchant profile"
+            "description": "Perfil do comerciante"
           },
           "401": {
-            "description": "Missing or invalid merchant credentials"
+            "description": "Credenciais de comerciante ausentes ou inválidas"
           }
         }
       }
@@ -1546,8 +1546,8 @@
     "/api/v1/payments/charge": {
       "post": {
         "tags": ["merchant-payments"],
-        "summary": "Charge a Vulnbank virtual card",
-        "description": "Process a merchant payment using Vulnbank virtual card details.",
+        "summary": "Cobrar um cartão virtual Vulnbank",
+        "description": "Processar um pagamento de comerciante usando detalhes de cartão virtual Vulnbank.",
         "security": [
           { "MerchantApiKey": [] },
           { "BearerAuth": [] }
@@ -1573,13 +1573,13 @@
         },
         "responses": {
           "200": {
-            "description": "Payment approved"
+            "description": "Pagamento aprovado"
           },
           "400": {
-            "description": "Payment declined with detailed failure reason such as invalid_cvv, card_frozen, inactive_card, or insufficient_card_balance."
+            "description": "Pagamento recusado com motivo detalhado da falha, como invalid_cvv, card_frozen, inactive_card ou insufficient_card_balance."
           },
           "401": {
-            "description": "Missing or invalid merchant credentials"
+            "description": "Credenciais de comerciante ausentes ou inválidas"
           }
         }
       }
@@ -1587,8 +1587,8 @@
     "/api/v1/payments/{payment_id}": {
       "get": {
         "tags": ["merchant-payments"],
-        "summary": "Get merchant payment",
-        "description": "Retrieve one payment by ID for the authenticated merchant.",
+        "summary": "Obter pagamento do comerciante",
+        "description": "Recuperar um pagamento por ID para o comerciante autenticado.",
         "security": [
           { "MerchantApiKey": [] },
           { "BearerAuth": [] }
@@ -1603,10 +1603,10 @@
         ],
         "responses": {
           "200": {
-            "description": "Payment details"
+            "description": "Detalhes do pagamento"
           },
           "404": {
-            "description": "Payment not found"
+            "description": "Pagamento não encontrado"
           }
         }
       }
@@ -1614,18 +1614,18 @@
     "/api/v1/payments": {
       "get": {
         "tags": ["merchant-payments"],
-        "summary": "List merchant payments",
-        "description": "List payments for the authenticated merchant.",
+        "summary": "Listar pagamentos do comerciante",
+        "description": "Listar pagamentos do comerciante autenticado.",
         "security": [
           { "MerchantApiKey": [] },
           { "BearerAuth": [] }
         ],
         "responses": {
           "200": {
-            "description": "Merchant payments"
+            "description": "Pagamentos do comerciante"
           },
           "401": {
-            "description": "Missing or invalid merchant credentials"
+            "description": "Credenciais de comerciante ausentes ou inválidas"
           }
         }
       }
@@ -1633,8 +1633,8 @@
     "/api/v1/payments/merchant_id/{merchant_id}": {
       "get": {
         "tags": ["merchant-payments"],
-        "summary": "List payments by merchant ID",
-        "description": "List payments for the merchant ID supplied in the path.",
+        "summary": "Listar pagamentos por ID do comerciante",
+        "description": "Listar pagamentos para o ID de comerciante fornecido no caminho.",
         "security": [
           { "MerchantApiKey": [] },
           { "BearerAuth": [] }
@@ -1649,10 +1649,10 @@
         ],
         "responses": {
           "200": {
-            "description": "Merchant payments"
+            "description": "Pagamentos do comerciante"
           },
           "401": {
-            "description": "Missing or invalid merchant credentials"
+            "description": "Credenciais de comerciante ausentes ou inválidas"
           }
         }
       }
@@ -1664,13 +1664,13 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "JWT",
-        "description": "Vulnerable JWT implementation"
+        "description": "Implementação JWT vulnerável"
       },
       "MerchantApiKey": {
         "type": "apiKey",
         "in": "header",
         "name": "X-Merchant-Api-Key",
-        "description": "Merchant API key returned by merchant registration/login"
+        "description": "Chave de API do comerciante retornada pelo registro/login do comerciante"
       }
     }
   }

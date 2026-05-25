@@ -36,47 +36,47 @@
 <body>
     <div class="legal-page">
         <div class="legal-nav">
-            <a href="{{ url_for('index') }}" class="back-link">&larr; Back to home</a>
-            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+            <a href="{{ url_for('index') }}" class="back-link">&larr; Voltar para o início</a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar modo escuro">
                 <span class="toggle-icon toggle-icon-sun">☀️</span>
                 <span class="toggle-slider"></span>
                 <span class="toggle-icon toggle-icon-moon">🌙</span>
             </button>
         </div>
-        <h1>Compliance</h1>
-        <p class="subtitle">VulnBank is proudly compliant with absolutely nothing.</p>
+        <h1>Conformidade</h1>
+        <p class="subtitle">A VulnBank tem orgulho de não estar em conformidade com absolutamente nada.</p>
 
-        <h2>Our Certifications</h2>
-        <p>We have undergone rigorous internal audits (we Googled "is my app secure" and clicked "I'm Feeling Lucky") and are pleased to report the following compliance status:</p>
+        <h2>Nossas Certificações</h2>
+        <p>Passamos por rigorosas auditorias internas (pesquisamos no Google "meu app é seguro" e clicamos em "Estou com sorte") e temos o prazer de informar o seguinte status de conformidade:</p>
 
         <div class="cert-grid">
             <div class="cert-card">
-                <div class="cert-badge fail">Non-Compliant</div>
+                <div class="cert-badge fail">Não Conforme</div>
                 <h3>OWASP Top 10</h3>
-                <p>We don't just fail the OWASP Top 10. We implement all 10 as features. SQL injection, XSS, SSRF, IDOR, broken authentication, security misconfiguration... we have the full collection.</p>
+                <p>Nós não apenas falhamos no OWASP Top 10. Nós implementamos todos os 10 como recursos. Injeção SQL, XSS, SSRF, IDOR, autenticação quebrada, configuração incorreta de segurança... temos a coleção completa.</p>
             </div>
             <div class="cert-card">
-                <div class="cert-badge fail">Non-Compliant</div>
+                <div class="cert-badge fail">Não Conforme</div>
                 <h3>PCI DSS</h3>
-                <p>Payment Card Industry standards require encrypted storage of sensitive data. We store passwords in plaintext and serve JWT tokens from localStorage. PCI DSS auditors are welcome to cry.</p>
+                <p>Os padrões da indústria de cartões de pagamento exigem armazenamento criptografado de dados sensíveis. Nós armazenamos senhas em texto puro e servimos tokens JWT do localStorage. Auditores PCI DSS são bem-vindos para chorar.</p>
             </div>
             <div class="cert-card">
-                <div class="cert-badge fail">Non-Compliant</div>
+                <div class="cert-badge fail">Não Conforme</div>
                 <h3>GDPR</h3>
-                <p>The right to be forgotten is technically achievable through our admin panel's unsecured delete endpoint. Anyone can forget you. Whether you wanted them to is another matter.</p>
+                <p>O direito ao esquecimento é tecnicamente alcançável através do endpoint de exclusão não seguro do nosso painel de administração. Qualquer um pode esquecer você. Se você queria ou não, é outra questão.</p>
             </div>
             <div class="cert-card">
-                <div class="cert-badge fail">Non-Compliant</div>
+                <div class="cert-badge fail">Não Conforme</div>
                 <h3>SOC 2 Type II</h3>
-                <p>Our access controls consist of a JWT that never expires, an admin panel hidden behind a guessable URL, and a profile picture upload that doubles as a server-side request forgery tool.</p>
+                <p>Nossos controles de acesso consistem em um JWT que nunca expira, um painel de administração escondido atrás de uma URL adivinhável e um upload de foto de perfil que funciona como ferramenta de server-side request forgery.</p>
             </div>
         </div>
 
-        <h2>Vulnerability Disclosure</h2>
-        <p>We operate a full-disclosure policy in the most literal sense: every vulnerability is fully disclosed in the source code via helpful HTML comments like <code>&lt;!-- Vulnerability: No CSRF protection --&gt;</code>. We believe in making penetration testers' lives easier.</p>
+        <h2>Divulgação de Vulnerabilidades</h2>
+        <p>Operamos uma política de divulgação completa no sentido mais literal: cada vulnerabilidade é totalmente divulgada no código-fonte através de comentários HTML úteis como <code>&lt;!-- Vulnerability: No CSRF protection --&gt;</code>. Acreditamos em facilitar a vida dos pentesters.</p>
 
-        <h2>Incident Response</h2>
-        <p>In the event of a security breach, our incident response plan is to remind everyone that the application is called "Vulnerable Bank" and that this was the plan all along. Mean time to acknowledgment: immediate. Mean time to remediation: never.</p>
+        <h2>Resposta a Incidentes</h2>
+        <p>No caso de uma violação de segurança, nosso plano de resposta a incidentes é lembrar a todos que a aplicação se chama "Vulnerable Bank" e que esse era o plano desde o início. Tempo médio de reconhecimento: imediato. Tempo médio de correção: nunca.</p>
     </div>
     <script>
         function toggleTheme() {
