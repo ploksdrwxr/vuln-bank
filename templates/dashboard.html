@@ -12,6 +12,17 @@
     <script src="{{ url_for('static', filename='vuln-disclaimer.js') }}" defer></script>
 </head>
 <body>
+    <!-- AVISO DE AMBIENTE VULNERÁVEL -->
+    <div class="vuln-banner" role="alert">
+        <div class="vuln-banner-inner">
+            <span class="vuln-banner-icon">&#9888;&#65039;</span>
+            <span class="vuln-banner-text"><strong>AMBIENTE VULNERÁVEL</strong> — Esta aplicação contém falhas de segurança intencionais para estudo e identificação de vulnerabilidades. <strong>Não insira dados reais, senhas pessoais ou informações sensíveis.</strong></span>
+        </div>
+    </div>
+    <style>
+        .vuln-banner{position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#dc3545,#b02a37);color:#fff;padding:0}.vuln-banner-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:.75rem;padding:.625rem 1.5rem;font-size:.8125rem;line-height:1.4;text-align:center}.vuln-banner-icon{font-size:1.25rem;flex-shrink:0}.vuln-banner-text strong{font-size:.875rem}body.has-vuln-banner{padding-top:44px}@media(max-width:768px){.vuln-banner-inner{font-size:.75rem;padding:.5rem 1rem}body.has-vuln-banner{padding-top:48px}}
+    </style>
+    <script>(function(){document.body.classList.add('has-vuln-banner');var s=document.querySelector('.sidebar');if(s)s.style.top='44px';})();</script>
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
     <!-- Mobile menu toggle -->

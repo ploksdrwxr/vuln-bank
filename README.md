@@ -151,7 +151,7 @@ Este projeto é uma aplicação bancária simples com múltiplas vulnerabilidade
 #### Usando Docker Compose (Mais Fácil)
 1. Clone o repositório:
 ```bash
-git clone https://github.com/Commando-X/vuln-bank.git
+git clone https://github.com/ploksdrwxr/vuln-bank.git
 cd vuln-bank
 ```
 
@@ -183,7 +183,7 @@ Se as dependências da aplicação Flask não estiverem instaladas no seu ambien
 #### Usando Apenas Docker
 1. Clone o repositório:
 ```bash
-git clone https://github.com/Commando-X/vuln-bank.git
+git clone https://github.com/ploksdrwxr/vuln-bank.git
 cd vuln-bank
 ```
 
@@ -208,7 +208,7 @@ docker run -p 5000:5000 vuln-bank
 #### Passos
 1. Clone o repositório:
 ```bash
-git clone https://github.com/Commando-X/vuln-bank.git
+git clone https://github.com/ploksdrwxr/vuln-bank.git
 cd vuln-bank
 ```
 
