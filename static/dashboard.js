@@ -1063,23 +1063,28 @@ function logout() {
 let chatOpen = false;
 let chatHistory = [];
 
-// Initialize chat widget
+// Initialize chat widget (seguro: ignora se elementos do chat nao existem)
 document.addEventListener('DOMContentLoaded', function() {
-    // Set initial time for welcome message
-    document.getElementById('initialTime').textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    var initialTime = document.getElementById('initialTime');
+    if (initialTime) {
+        initialTime.textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    }
     
-    // Add enter key listener for chat input
-    document.getElementById('chatMessageInput').addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-            sendChatMessage();
-        }
-    });
+    var chatInput = document.getElementById('chatMessageInput');
+    if (chatInput) {
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        });
+    }
 });
 
 function toggleChat() {
-    const chatWindow = document.getElementById('chatWindow');
-    const chatBadge = document.getElementById('chatBadge');
-    const chatWidget = document.getElementById('chatWidget');
+    var chatWindow = document.getElementById('chatWindow');
+    if (!chatWindow) return;
+    var chatBadge = document.getElementById('chatBadge');
+    var chatWidget = document.getElementById('chatWidget');
     
     if (chatOpen) {
         // Close chat
@@ -1111,8 +1116,9 @@ function toggleChat() {
 }
 
 function sendChatMessage() {
-    const input = document.getElementById('chatMessageInput');
-    const message = input.value.trim();
+    var input = document.getElementById('chatMessageInput');
+    if (!input) return;
+    var message = input.value.trim();
     
     if (!message) return;
     
@@ -1177,7 +1183,8 @@ function sendChatMessage() {
 }
 
 function addMessageToChat(message, isUser = false, timestamp = null) {
-    const messagesContainer = document.getElementById('chatMessages');
+    var messagesContainer = document.getElementById('chatMessages');
+    if (!messagesContainer) return;
     const messageTime = timestamp || new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
     
     const messageDiv = document.createElement('div');
@@ -1206,8 +1213,8 @@ function addMessageToChat(message, isUser = false, timestamp = null) {
 
 async function sendToAI(message) {
     try {
-        // Get selected chat mode
-        const selectedMode = document.querySelector('input[name="chatMode"]:checked').value;
+        var modeRadio = document.querySelector('input[name="chatMode"]:checked');
+        var selectedMode = modeRadio ? modeRadio.value : 'authenticated';
         const token = localStorage.getItem('jwt_token');
         
         // Determine endpoint and headers based on mode
@@ -1234,11 +1241,13 @@ async function sendToAI(message) {
         
         const data = await response.json();
         
-        // Hide typing indicator
-        document.getElementById('typingIndicator').style.display = 'none';
+        // Hide typing indicator (safe)
+        var tEl = document.getElementById('typingIndicator');
+        if (tEl) tEl.style.display = 'none';
         
-        // Re-enable send button
-        document.getElementById('sendChatBtn').disabled = false;
+        // Re-enable send button (safe)
+        var sEl = document.getElementById('sendChatBtn');
+        if (sEl) sEl.disabled = false;
         
         if (response.status === 429) {
             // Handle rate limiting specifically
@@ -1307,14 +1316,13 @@ async function sendToAI(message) {
     } catch (error) {
         console.error('Chat error:', error);
         
-        // Hide typing indicator
-        document.getElementById('typingIndicator').style.display = 'none';
+        var typingEl = document.getElementById('typingIndicator');
+        if (typingEl) typingEl.style.display = 'none';
+        var sendEl = document.getElementById('sendChatBtn');
+        if (sendEl) sendEl.disabled = false;
         
-        // Re-enable send button
-        document.getElementById('sendChatBtn').disabled = false;
-        
-        // Show error message with mode awareness
-        const selectedMode = document.querySelector('input[name="chatMode"]:checked').value;
+        var modeRadioEl = document.querySelector('input[name="chatMode"]:checked');
+        var selectedMode = modeRadioEl ? modeRadioEl.value : 'authenticated';
         let errorMsg = 'Não estou conseguindo me conectar no momento. Verifique sua conexão de internet e tente novamente.';
         
         if (selectedMode === 'authenticated' && error.message && error.message.includes('token')) {
@@ -1386,8 +1394,8 @@ async function checkRateLimitStatus() {
 // Show notification badge when chat is closed (simulate new messages)
 function showChatNotification() {
     if (!chatOpen) {
-        const chatBadge = document.getElementById('chatBadge');
-        chatBadge.style.display = 'flex';
+        var chatBadge = document.getElementById('chatBadge');
+        if (chatBadge) chatBadge.style.display = 'flex';
     }
 }
 
