@@ -499,12 +499,14 @@
         .vuln-banner-icon { font-size: 1.25rem; flex-shrink: 0; }
         .vuln-banner-text strong { font-size: 0.875rem; }
         body.has-vuln-banner { padding-top: 44px; }
+        body.has-vuln-banner .navbar { top: 44px !important; }
         @media (max-width: 768px) {
             .vuln-banner-inner { font-size: 0.75rem; padding: 0.5rem 1rem; }
             body.has-vuln-banner { padding-top: 48px; }
+            body.has-vuln-banner .navbar { top: 48px !important; }
         }
     </style>
-    <script>(function(){document.body.classList.add('has-vuln-banner');var n=document.querySelector('.navbar');if(n)n.style.top='44px';})();</script>
+    <script>(function(){document.body.classList.add('has-vuln-banner');})();</script>
     <a href="#hero" class="skip-link">Pular para o conteúdo principal</a>
 
     <!-- Navbar -->
